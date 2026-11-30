@@ -2,6 +2,12 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.4.25](https://github.com/PixVerseAI/cli/releases/tag/v1.4.25) — 2026-11-25
+
+### Features
+
+- Add 4K output (`--quality 2160p`) to Kling 4.0 in `create video`, `create transition`, and `create reference`.
+
 ## [1.4.24](https://github.com/PixVerseAI/cli/releases/tag/v1.4.24) — 2026-11-25
 
 ### Bug Fixes

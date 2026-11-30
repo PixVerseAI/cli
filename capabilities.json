@@ -5,7 +5,7 @@
   "cli": {
     "name": "pixverse",
     "package": "pixverse",
-    "version": "1.4.24",
+    "version": "1.4.25",
     "binary": "pixverse",
     "node": ">=22.12.0",
     "description": "PixVerse CLI - generate videos and images from the command line"
@@ -1823,7 +1823,7 @@
               },
               "kling-4.0": {
                 "supported": true,
-                "enum": ["720p", "1080p"],
+                "enum": ["720p", "1080p", "2160p"],
                 "default": "1080p",
                 "on_invalid": "adjust"
               },
@@ -3912,7 +3912,7 @@
               },
               "kling-4.0": {
                 "supported": true,
-                "enum": ["720p", "1080p"],
+                "enum": ["720p", "1080p", "2160p"],
                 "default": "1080p",
                 "on_invalid": "adjust"
               },
@@ -5435,7 +5435,7 @@
               },
               "kling-4.0": {
                 "supported": true,
-                "enum": ["720p", "1080p"],
+                "enum": ["720p", "1080p", "2160p"],
                 "default": "1080p",
                 "on_invalid": "adjust"
               },
