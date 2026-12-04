@@ -136,6 +136,8 @@ Image `--quality` accepts case-insensitive aliases: `1K` → `1080p`, `2K` → `
 | :--- | :--- | :--- | :--- |
 | MiniMax Speech 2.8 HD _(default)_ | `speech-2.8-hd` | MiniMax | `0.5`–`2` |
 | MiniMax Speech 2.8 Turbo | `speech-2.8-turbo` | MiniMax | `0.5`–`2` |
+| Eleven v4 | `eleven-v4` | ElevenLabs | — |
+| Eleven v4 Turbo | `eleven-v4-turbo` | ElevenLabs | — |
 | Eleven Multilingual v2 | `eleven-multilingual-v2` | ElevenLabs | `0.7`–`1.2` |
 | Eleven v3 | `eleven-v3` | ElevenLabs | `0.7`–`1.2` |
 | Eleven Turbo v2.5 | `eleven-turbo-v2.5` | ElevenLabs | `0.7`–`1.2` |
@@ -329,12 +331,17 @@ Final supports `--relax-mode` (or `--relax-mode true`) to enable Relax mode and
 field is sent; the Draft setting is not inherited. CN always omits this field.
 Account entitlement is validated by the backend.
 
-Voice speed uses provider-specific validation:
+Voice speed is model-specific:
 
-| Provider | Default | Valid range | CLI flag |
+| Model | Default | Valid range | CLI flag |
 | :--- | :--- | :--- | :--- |
-| MiniMax | `1` | `0.5`–`2` | `--speed` |
-| ElevenLabs | `1` | `0.7`–`1.2` | `--speed` |
+| `speech-2.8-hd` | `1` | `0.5`–`2` | `--speed` |
+| `speech-2.8-turbo` | `1` | `0.5`–`2` | `--speed` |
+| `eleven-v4` | — | Not supported | — |
+| `eleven-v4-turbo` | — | Not supported | — |
+| `eleven-multilingual-v2` | `1` | `0.7`–`1.2` | `--speed` |
+| `eleven-v3` | `1` | `0.7`–`1.2` | `--speed` |
+| `eleven-turbo-v2.5` | `1` | `0.7`–`1.2` | `--speed` |
 
 ### Common Creation Flags
 

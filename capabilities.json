@@ -5,7 +5,7 @@
   "cli": {
     "name": "pixverse",
     "package": "pixverse",
-    "version": "1.4.25",
+    "version": "1.4.26",
     "binary": "pixverse",
     "node": ">=22.12.0",
     "description": "PixVerse CLI - generate videos and images from the command line"
@@ -1404,6 +1404,8 @@
         "kling-image-v3": "Kling Image V3",
         "speech-2.8-hd": "MiniMax Speech 2.8 HD",
         "speech-2.8-turbo": "MiniMax Speech 2.8 Turbo",
+        "eleven-v4": "Eleven v4",
+        "eleven-v4-turbo": "Eleven v4 Turbo",
         "eleven-multilingual-v2": "Eleven Multilingual v2",
         "eleven-v3": "Eleven v3",
         "eleven-turbo-v2.5": "Eleven Turbo v2.5",
@@ -4388,6 +4390,8 @@
           "model_ids": [
             "speech-2.8-hd",
             "speech-2.8-turbo",
+            "eleven-v4",
+            "eleven-v4-turbo",
             "eleven-multilingual-v2",
             "eleven-v3",
             "eleven-turbo-v2.5"
@@ -4399,6 +4403,14 @@
                 "on_invalid": "backend"
               },
               "speech-2.8-turbo": {
+                "supported": true,
+                "on_invalid": "backend"
+              },
+              "eleven-v4": {
+                "supported": true,
+                "on_invalid": "backend"
+              },
+              "eleven-v4-turbo": {
                 "supported": true,
                 "on_invalid": "backend"
               },
@@ -4423,6 +4435,18 @@
               "speech-2.8-turbo": {
                 "supported": false,
                 "on_invalid": "reject"
+              },
+              "eleven-v4": {
+                "supported": true,
+                "min": 0,
+                "max": 1,
+                "default": 0.5
+              },
+              "eleven-v4-turbo": {
+                "supported": true,
+                "min": 0,
+                "max": 1,
+                "default": 0.5
               },
               "eleven-multilingual-v2": {
                 "supported": true,
@@ -4452,6 +4476,18 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
+              "eleven-v4": {
+                "supported": true,
+                "min": 0,
+                "max": 1,
+                "default": 0.75
+              },
+              "eleven-v4-turbo": {
+                "supported": true,
+                "min": 0,
+                "max": 1,
+                "default": 0.75
+              },
               "eleven-multilingual-v2": {
                 "supported": true,
                 "min": 0,
@@ -4480,6 +4516,14 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
+              "eleven-v4": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-multilingual-v2": {
                 "supported": true,
                 "min": 0,
@@ -4501,6 +4545,14 @@
                 "on_invalid": "reject"
               },
               "speech-2.8-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -4527,6 +4579,14 @@
                 "min": 0.5,
                 "max": 2,
                 "default": 1
+              },
+              "eleven-v4": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
               },
               "eleven-multilingual-v2": {
                 "min": 0.7,
@@ -4557,6 +4617,14 @@
                 "max": 10,
                 "default": 1
               },
+              "eleven-v4": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-multilingual-v2": {
                 "supported": false,
                 "on_invalid": "reject"
@@ -4582,6 +4650,14 @@
                 "min": -12,
                 "max": 12,
                 "default": 0
+              },
+              "eleven-v4": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
               },
               "eleven-multilingual-v2": {
                 "supported": false,
@@ -4629,6 +4705,14 @@
                 ],
                 "default": "auto"
               },
+              "eleven-v4": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-multilingual-v2": {
                 "supported": false,
                 "on_invalid": "reject"
@@ -4641,6 +4725,18 @@
                 "supported": false,
                 "on_invalid": "reject"
               }
+            },
+            "text": {
+              "eleven-v4": {
+                "max_length": 10000,
+                "unit": "unicode_code_points",
+                "on_invalid": "reject"
+              },
+              "eleven-v4-turbo": {
+                "max_length": 10000,
+                "unit": "unicode_code_points",
+                "on_invalid": "reject"
+              }
             }
           },
           "model_metadata": {
@@ -4649,6 +4745,12 @@
             },
             "speech-2.8-turbo": {
               "provider": "minimax"
+            },
+            "eleven-v4": {
+              "provider": "elevenlabs"
+            },
+            "eleven-v4-turbo": {
+              "provider": "elevenlabs"
             },
             "eleven-multilingual-v2": {
               "provider": "elevenlabs"

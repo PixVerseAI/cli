@@ -2,6 +2,12 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.4.26](https://github.com/PixVerseAI/cli/releases/tag/v1.4.26) — 2026-12-04
+
+### Features
+
+- Generate speech with Eleven v4 (`eleven-v4`) and Eleven v4 Turbo (`eleven-v4-turbo`) using `create voice`.
+
 ## [1.4.25](https://github.com/PixVerseAI/cli/releases/tag/v1.4.25) — 2026-11-25
 
 ### Features
