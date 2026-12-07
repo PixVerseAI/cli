@@ -2,6 +2,12 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.4.27](https://github.com/PixVerseAI/cli/releases/tag/v1.4.27) — 2026-12-07
+
+### Features
+
+- Add HappyWan (`--model happywan`) for text-to-video, image-to-video, two-frame transitions, and reference videos. Generate 2–45 seconds of video at 480p, 720p, or 1080p.
+
 ## [1.4.26](https://github.com/PixVerseAI/cli/releases/tag/v1.4.26) — 2026-12-04
 
 ### Features
