@@ -5,7 +5,7 @@
   "cli": {
     "name": "pixverse",
     "package": "pixverse",
-    "version": "1.4.28",
+    "version": "1.4.29",
     "binary": "pixverse",
     "node": ">=22.12.0",
     "description": "PixVerse CLI - generate videos and images from the command line"
@@ -496,7 +496,20 @@
     {
       "cmd": "pixverse canvas",
       "desc": "Manage Canvas projects, nodes, versions, and generation workflows",
-      "children": ["project", "arrange", "graph", "node", "patch", "dispatch"]
+      "children": [
+        "project",
+        "tool",
+        "action",
+        "image",
+        "media",
+        "document",
+        "clipboard",
+        "arrange",
+        "graph",
+        "node",
+        "patch",
+        "dispatch"
+      ]
     },
     {
       "cmd": "pixverse canvas project",
@@ -513,6 +526,1682 @@
         "--name <name>": "Project name",
         "--description <text>": "Project description",
         "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas tool",
+      "desc": "Run Canvas media tools",
+      "children": ["run"]
+    },
+    {
+      "cmd": "pixverse canvas tool run",
+      "desc": "Create Canvas result nodes with a discovered tool and start generation",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "tool": "Tool node type from Canvas capabilities",
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "Ready source media node ID. Optional for supported text-only modes",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--node-id <id>": "New result node ID, also used for recovery",
+        "--model <id>": "Tool model, when required by the schema",
+        "--params <json>": "Tool parameters as JSON, a file path, or - for stdin | default: {}",
+        "--dry-run": "Validate without creating a node or starting a task",
+        "--expected-patch-key <key>": "Require the exact patch reviewed with --dry-run",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action",
+      "desc": "Call editor operations using the active account and workspace",
+      "children": [
+        "project.public.detail",
+        "publish.detail",
+        "publish.list",
+        "category.list",
+        "model.list",
+        "toolbox.list",
+        "toolbox.detail",
+        "toolbox.create",
+        "toolbox.publish",
+        "toolbox.update",
+        "toolbox.delete",
+        "toolbox.batch.move",
+        "toolbox.batch.delete",
+        "toolbox.batch.tag.update",
+        "toolbox.usage",
+        "toolbox.category.list",
+        "toolbox.category.create",
+        "toolbox.category.rename",
+        "toolbox.category.move",
+        "toolbox.category.delete",
+        "toolbox.tag.list",
+        "toolbox.tag.create",
+        "toolbox.tag.update",
+        "toolbox.tag.delete",
+        "share.create",
+        "publish.create",
+        "project.share.copy",
+        "project.copy",
+        "template.validate",
+        "template.create",
+        "project.detail",
+        "project.list",
+        "project.cover.update",
+        "project.credits.summary",
+        "project.credits.members",
+        "project.credits.records",
+        "project.update",
+        "project.delete",
+        "project.snapshot.save",
+        "image.batch-generate",
+        "image.multi-angle",
+        "image.lighting",
+        "image.smart-generate",
+        "image.mood-adjust",
+        "image.intell-erase",
+        "image.story-board",
+        "image.schedule-story-board",
+        "image.expand",
+        "image.redraw",
+        "image.media-enhancement",
+        "image.remove-background",
+        "video.batch-generate",
+        "video.compose",
+        "video.compose-to-node",
+        "video.clip",
+        "video.frame",
+        "video.crop",
+        "video.cut",
+        "video.upscale",
+        "video.depth-map",
+        "video.analyze",
+        "video.extract-audio",
+        "video.segment-reshoot",
+        "file.download",
+        "3d.batch-generate",
+        "storyboard-table.batch-generate",
+        "group.execute",
+        "group.cancel",
+        "group.execute.cancel",
+        "node.history.list",
+        "node.history.apply",
+        "team.project.member.list",
+        "team.node.lock",
+        "team.node.renew",
+        "team.node.unlock",
+        "skill.list",
+        "skill.detail",
+        "agent.skills",
+        "agent.messages",
+        "agent.session",
+        "agent.message",
+        "agent.respond",
+        "agent.cancel"
+      ]
+    },
+    {
+      "cmd": "pixverse canvas action project.public.detail",
+      "desc": "Canvas project.public.detail (read). Request fields: type business_id",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action publish.detail",
+      "desc": "Canvas publish.detail (read). Request fields: publish_id",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action publish.list",
+      "desc": "Canvas publish.list (read). Request fields: category_id cursor limit",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action category.list",
+      "desc": "Canvas category.list (read). Request fields: none",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action model.list",
+      "desc": "Canvas model.list (read). Request fields: region",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.list",
+      "desc": "Canvas toolbox.list (read). Request fields: category_id include_subcategories tag_ids keyword cursor limit",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.detail",
+      "desc": "Canvas toolbox.detail (read). Request fields: tool_id",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.create",
+      "desc": "Canvas toolbox.create (write). Request fields: tool_name category_id tag_ids cover_path content",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.publish",
+      "desc": "Canvas toolbox.publish (write). Request fields: tool_id tool_name category_id tag_ids cover_path content",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.update",
+      "desc": "Canvas toolbox.update (write). Request fields: tool_id tool_name cover_path category_id tag_ids",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.delete",
+      "desc": "Canvas toolbox.delete (destructive). Request fields: tool_id",
+      "run": true,
+      "auth": true,
+      "effect": "destructive_remote_or_local_change",
+      "destructive": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.batch.move",
+      "desc": "Canvas toolbox.batch.move (write). Request fields: tool_ids category_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.batch.delete",
+      "desc": "Canvas toolbox.batch.delete (destructive). Request fields: tool_ids",
+      "run": true,
+      "auth": true,
+      "effect": "destructive_remote_or_local_change",
+      "destructive": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.batch.tag.update",
+      "desc": "Canvas toolbox.batch.tag.update (write). Request fields: tool_ids tag_ids",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.usage",
+      "desc": "Canvas toolbox.usage (write). Request fields: tool_id request_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.category.list",
+      "desc": "Canvas toolbox.category.list (read). Request fields: ancestor_category_id category_id",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.category.create",
+      "desc": "Canvas toolbox.category.create (write). Request fields: parent_category_id name",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.category.rename",
+      "desc": "Canvas toolbox.category.rename (write). Request fields: category_id name",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.category.move",
+      "desc": "Canvas toolbox.category.move (write). Request fields: category_id parent_category_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.category.delete",
+      "desc": "Canvas toolbox.category.delete (destructive). Request fields: category_id",
+      "run": true,
+      "auth": true,
+      "effect": "destructive_remote_or_local_change",
+      "destructive": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.tag.list",
+      "desc": "Canvas toolbox.tag.list (read). Request fields: none",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.tag.create",
+      "desc": "Canvas toolbox.tag.create (write). Request fields: name",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.tag.update",
+      "desc": "Canvas toolbox.tag.update (write). Request fields: tag_id name",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action toolbox.tag.delete",
+      "desc": "Canvas toolbox.tag.delete (destructive). Request fields: tag_id",
+      "run": true,
+      "auth": true,
+      "effect": "destructive_remote_or_local_change",
+      "destructive": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action share.create",
+      "desc": "Canvas share.create (write). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action publish.create",
+      "desc": "Canvas publish.create (write). Request fields: project_id video_asset_id title description thumbnail_path video_path",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.share.copy",
+      "desc": "Canvas project.share.copy (write). Request fields: type business_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.copy",
+      "desc": "Canvas project.copy (write). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action template.validate",
+      "desc": "Canvas template.validate (read). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action template.create",
+      "desc": "Canvas template.create (write). Request fields: project_id title description thumbnail_paths video_paths country_codes campaign_ids metadata source",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.detail",
+      "desc": "Canvas project.detail (read). Request fields: project_id query_type type",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.list",
+      "desc": "Canvas project.list (read). Request fields: limit cursor type sub_type",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.cover.update",
+      "desc": "Canvas project.cover.update (write). Request fields: project_id thumbnail_path",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.credits.summary",
+      "desc": "Canvas project.credits.summary (read). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.credits.members",
+      "desc": "Canvas project.credits.members (read). Request fields: project_id cursor limit",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.credits.records",
+      "desc": "Canvas project.credits.records (read). Request fields: project_id content_type settlement_status initiator_account_id cursor limit",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.update",
+      "desc": "Canvas project.update (write). Request fields: project_id name description",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.delete",
+      "desc": "Canvas project.delete (destructive). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "effect": "destructive_remote_or_local_change",
+      "destructive": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action project.snapshot.save",
+      "desc": "Canvas project.snapshot.save (destructive). Request fields: project_id edit_version snapshots asset_bindings",
+      "run": true,
+      "auth": true,
+      "effect": "destructive_remote_or_local_change",
+      "destructive": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.batch-generate",
+      "desc": "Canvas image.batch-generate (write). Request fields: project_id nodes",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.multi-angle",
+      "desc": "Canvas image.multi-angle (write). Request fields: project_id node_id image_path model quality aspect_ratio detail_level view prompt_enabled prompt",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.lighting",
+      "desc": "Canvas image.lighting (write). Request fields: project_id node_id image_path model quality aspect_ratio detail_level lighting",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.smart-generate",
+      "desc": "Canvas image.smart-generate (write). Request fields: project_id node_id image_path customer_img_paths model quality aspect_ratio detail_level generation",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.mood-adjust",
+      "desc": "Canvas image.mood-adjust (write). Request fields: project_id node_id image_path image_mood_path target_emotion model quality aspect_ratio detail_level",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.intell-erase",
+      "desc": "Canvas image.intell-erase (write). Request fields: project_id node_id image_path image_erase_path model quality aspect_ratio detail_level",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.story-board",
+      "desc": "Canvas image.story-board (write). Request fields: project_id node_id image_paths customer_img_paths prompt model quality aspect_ratio detail_level",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.schedule-story-board",
+      "desc": "Canvas image.schedule-story-board (write). Request fields: project_id node_id image_paths customer_img_paths prompt model quality aspect_ratio detail_level",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.expand",
+      "desc": "Canvas image.expand (write). Request fields: project_id node_id image_path ratio is_free padding_ratios quality model",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.redraw",
+      "desc": "Canvas image.redraw (write). Request fields: project_id node_id image_path prompt quality model regions",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.media-enhancement",
+      "desc": "Canvas image.media-enhancement (write). Request fields: project_id node_id image_path model target_resolution",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action image.remove-background",
+      "desc": "Canvas image.remove-background (write). Request fields: project_id node_id image_path model",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.batch-generate",
+      "desc": "Canvas video.batch-generate (write). Request fields: project_id nodes",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.compose",
+      "desc": "Canvas video.compose (write). Request fields: project_id node_id duration tracks",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.compose-to-node",
+      "desc": "Canvas video.compose-to-node (write). Request fields: project_id node_id duration tracks",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.clip",
+      "desc": "Canvas video.clip (write). Request fields: project_id node_id path from to volume",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.frame",
+      "desc": "Canvas video.frame (write). Request fields: project_id node_id video_id video_path time_ms",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.crop",
+      "desc": "Canvas video.crop (write). Request fields: project_id node_id file_path crop_width crop_height crop_x crop_y",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.cut",
+      "desc": "Canvas video.cut (write). Request fields: project_id video_path cuts",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.upscale",
+      "desc": "Canvas video.upscale (write). Request fields: project_id node_id file_path quality_type model",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.depth-map",
+      "desc": "Canvas video.depth-map (write). Request fields: project_id node_id video_path colormap",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.analyze",
+      "desc": "Canvas video.analyze (write). Request fields: project_id node_id video_path model",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.extract-audio",
+      "desc": "Canvas video.extract-audio (write). Request fields: project_id node_id file_path type",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action video.segment-reshoot",
+      "desc": "Canvas video.segment-reshoot (write). Request fields: project_id node_id video_path model prompt audio quality customer_img_paths customer_video_paths customer_audio_paths",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action file.download",
+      "desc": "Canvas file.download (read). Request fields: path cdn_url platform remove_watermark",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action 3d.batch-generate",
+      "desc": "Canvas 3d.batch-generate (write). Request fields: project_id nodes",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action storyboard-table.batch-generate",
+      "desc": "Canvas storyboard-table.batch-generate (write). Request fields: project_id nodes",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action group.execute",
+      "desc": "Canvas group.execute (write). Request fields: project_id node_id scene node_params",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action group.cancel",
+      "desc": "Canvas group.cancel (write). Request fields: project_id node_id scene task_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action group.execute.cancel",
+      "desc": "Canvas group.execute.cancel (write). Request fields: project_id node_id scene task_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action node.history.list",
+      "desc": "Canvas node.history.list (read). Request fields: project_id node_id page page_size",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action node.history.apply",
+      "desc": "Canvas node.history.apply (write). Request fields: project_id node_id history_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action team.project.member.list",
+      "desc": "Canvas team.project.member.list (read). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action team.node.lock",
+      "desc": "Canvas team.node.lock (write). Request fields: project_id node_ids",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action team.node.renew",
+      "desc": "Canvas team.node.renew (write). Request fields: project_id node_ids",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action team.node.unlock",
+      "desc": "Canvas team.node.unlock (write). Request fields: project_id node_ids",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action skill.list",
+      "desc": "Canvas skill.list (read). Request fields: skill_category offset limit",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action skill.detail",
+      "desc": "Canvas skill.detail (read). Request fields: skill_id",
+      "run": true,
+      "auth": true,
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action agent.skills",
+      "desc": "Canvas agent.skills (read). Request fields: project_id",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action agent.messages",
+      "desc": "Canvas agent.messages (read). Request fields: project_id session_id cursor limit direction",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action agent.session",
+      "desc": "Canvas agent.session (write). Request fields: project_id title",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action agent.message",
+      "desc": "Canvas agent.message (write). Request fields: project_id request_id session_id message context",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action agent.respond",
+      "desc": "Canvas agent.respond (write). Request fields: project_id session_id interaction_id revision request_id response display_text",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas action agent.cancel",
+      "desc": "Canvas agent.cancel (write). Request fields: project_id run_id",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--params <json>": "Request as JSON, a file path, or - for stdin | default: {}",
+        "--json": "Output as JSON",
+        "--project-id <id>": "Canvas project ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas image",
+      "desc": "Edit an existing Canvas image and attach the results to its source",
+      "children": ["crop", "rotate-mirror", "annotation", "quick-split"]
+    },
+    {
+      "cmd": "pixverse canvas image crop",
+      "desc": "Render and save an image. Parameters: x, y, width, height in source pixels",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "Fresh result ID or tile ID prefix",
+        "--params <json>": "JSON, file path or - for stdin",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas image rotate-mirror",
+      "desc": "Render and save an image. Parameters: degrees (quarter turns), horizontal, vertical",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "Fresh result ID or tile ID prefix",
+        "--params <json>": "JSON, file path or - for stdin",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas image annotation",
+      "desc": "Render and save an image. Parameters: objects (brush, rectangle or text), optional sceneSize",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "Fresh result ID or tile ID prefix",
+        "--params <json>": "JSON, file path or - for stdin",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas image quick-split",
+      "desc": "Render and save an image. Parameters: rows, columns (1–5), optional zero-based row-major cells",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "Fresh result ID or tile ID prefix",
+        "--params <json>": "JSON, file path or - for stdin",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media",
+      "desc": "Create result nodes and invoke dedicated Canvas media tools",
+      "children": [
+        "image.redraw",
+        "image.intell-erase",
+        "image.mood-adjust",
+        "video.crop",
+        "video.cut",
+        "video.analyze",
+        "video.segment-reshoot",
+        "image.smart-generate",
+        "image.story-board",
+        "image.schedule-story-board"
+      ]
+    },
+    {
+      "cmd": "pixverse canvas media image.redraw",
+      "desc": "Create Canvas results for image.redraw",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: prompt, quality, model, regions",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media image.intell-erase",
+      "desc": "Create Canvas results for image.intell-erase",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: model, quality, aspect_ratio, detail_level",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media image.mood-adjust",
+      "desc": "Create Canvas results for image.mood-adjust",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: target_emotion, model, quality, aspect_ratio, detail_level",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media video.crop",
+      "desc": "Create Canvas results for video.crop",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: crop_width, crop_height, crop_x, crop_y",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media video.cut",
+      "desc": "Create Canvas results for video.cut",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: cuts (cuts: [{begin_ms, end_ms}])",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media video.analyze",
+      "desc": "Create Canvas results for video.analyze",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: model",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media video.segment-reshoot",
+      "desc": "Create Canvas results for video.segment-reshoot",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: model, prompt, audio, quality",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media image.smart-generate",
+      "desc": "Create Canvas results for image.smart-generate",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: model, quality, aspect_ratio, detail_level, generation",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media image.story-board",
+      "desc": "Create Canvas results for image.story-board",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: prompt, model, quality, aspect_ratio, detail_level",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas media image.schedule-story-board",
+      "desc": "Create Canvas results for image.schedule-story-board",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--source-node-id <id>": "option",
+        "--node-id <id>": "New target ID or multi-cut prefix",
+        "--reference-node-ids <ids>": "Ordered, comma-separated additional source IDs",
+        "--params <json>": "Editor parameters as JSON, file path or -. Fields: prompt, model, quality, aspect_ratio, detail_level",
+        "--dry-run": "Preview node IDs and request without writing",
+        "--expected-key <key>": "Require the reviewed plan",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas document",
+      "desc": "Read, edit and export Canvas editor documents",
+      "children": ["get", "save", "export"]
+    },
+    {
+      "cmd": "pixverse canvas document get",
+      "desc": "get an editor document",
+      "run": true,
+      "auth": true,
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--node-id <id>": "option",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas document save",
+      "desc": "save an editor document",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--node-id <id>": "option",
+        "--json": "option",
+        "--kind <kind>": "video_editor, storyboard_table or 3d_desk",
+        "--document <json>": "Complete document as JSON, file path or -",
+        "--edit-version <version>": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas document export",
+      "desc": "export an editor document",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--node-id <id>": "option",
+        "--json": "option",
+        "--format <format>": "mp4, mp3, png or webm",
+        "--output <path>": "New output file",
+        "--frame <number>": "Timeline frame for PNG export | default: 0",
+        "--camera <id>": "Director camera ID"
+      }
+    },
+    {
+      "cmd": "pixverse canvas clipboard",
+      "desc": "Copy project groups and apply or capture toolbox content",
+      "children": [
+        "group.copy",
+        "group.download",
+        "storyboard.images",
+        "storyboard.videos",
+        "toolbox.capture",
+        "toolbox.apply"
+      ]
+    },
+    {
+      "cmd": "pixverse canvas clipboard group.copy",
+      "desc": "",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--params <json>": "node_ids for group/storyboard/capture; output directory for download; tool_id for apply",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas clipboard group.download",
+      "desc": "",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--params <json>": "node_ids for group/storyboard/capture; output directory for download; tool_id for apply",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas clipboard storyboard.images",
+      "desc": "",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--params <json>": "node_ids for group/storyboard/capture; output directory for download; tool_id for apply",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas clipboard storyboard.videos",
+      "desc": "",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--params <json>": "node_ids for group/storyboard/capture; output directory for download; tool_id for apply",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas clipboard toolbox.capture",
+      "desc": "",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--params <json>": "node_ids for group/storyboard/capture; output directory for download; tool_id for apply",
+        "--json": "option"
+      }
+    },
+    {
+      "cmd": "pixverse canvas clipboard toolbox.apply",
+      "desc": "",
+      "run": true,
+      "auth": true,
+      "effect": "mutates_cli_or_remote_state",
+      "args": {
+        "id?": "Canvas project ID (or use --project-id)"
+      },
+      "options": {
+        "--project-id <id>": "Canvas project ID",
+        "--params <json>": "node_ids for group/storyboard/capture; output directory for download; tool_id for apply",
+        "--json": "option"
       }
     },
     {
@@ -6429,10 +8118,12 @@
               "max_reference_items": 12
             },
             "wan-3.0": {
+              "audio_only_supported": true,
               "max_reference_items": 20,
               "max_video_duration_seconds": 15
             },
             "happywan": {
+              "audio_only_supported": true,
               "max_reference_items": 70,
               "max_video_duration_seconds": 45
             },

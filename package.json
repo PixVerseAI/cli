@@ -1,6 +1,6 @@
 {
   "name": "pixverse",
-  "version": "1.4.28",
+  "version": "1.4.29",
   "description": "CLI for PixVerse — create AI videos and images from the command line",
   "keywords": [
     "ai",
@@ -37,6 +37,7 @@
     "conf": "^16.0.0",
     "ky": "^2.2.0",
     "picocolors": "^1.1.1",
+    "playwright-core": "^1.65.2",
     "sharp": "^0.35.6",
     "uuid": "^14.0.3"
   },

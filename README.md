@@ -870,6 +870,12 @@ pixverse asset download "$VID" --dest ./output/
 | `canvas node version`        | Get a saved version for a Canvas node                                               |
 | `canvas node version apply`  | Set a saved version as the current Canvas node version                              |
 | `canvas node rerun`          | Run generation again for a specific Canvas node                                     |
+| `canvas tool run`            | Run a discovered Canvas tool, or validate it with `--dry-run`            |
+| `canvas media` | Run dedicated image/video operations with source nodes, references and fresh targets |
+| `canvas image` | Crop, rotate, mirror, annotate or split an existing image |
+| `canvas action` | Call named Canvas services for projects, teams, templates, publishing, toolbox and generation |
+| `canvas clipboard` | Copy groups, download group assets, create storyboard groups and reuse toolbox contents |
+| `canvas document` | Read or save editor documents and export video editor or director media using installed Chrome |
 | `canvas node extract-audio`  | Extract the full audio track from a Canvas video node                               |
 | `canvas patch dry-run`       | Validate Canvas changes without saving them                                         |
 | `canvas patch apply`         | Apply validated changes to a Canvas project                                         |

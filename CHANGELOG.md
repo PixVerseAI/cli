@@ -2,6 +2,12 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.4.29](https://github.com/PixVerseAI/cli/releases/tag/v1.4.29) — 2026-12-09
+
+### Features
+
+- Run Canvas tools, edit images and videos, export editor documents, and manage groups from the CLI.
+
 ## [1.4.28](https://github.com/PixVerseAI/cli/releases/tag/v1.4.28) — 2026-12-09
 
 ### Features
