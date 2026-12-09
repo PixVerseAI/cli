@@ -2,6 +2,13 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.4.28](https://github.com/PixVerseAI/cli/releases/tag/v1.4.28) — 2026-12-09
+
+### Features
+
+- Add Krea 2 (`--model krea-2`) and Krea 3 (`--model krea-3`) to `create image`. Use `--aspect-ratio auto` with Krea 3 when providing a reference image.
+- Add Nano Banana 3 (`--model gemini-nano-banana-3`) to `create image` in the global region. The CLI and Canvas support `auto` (default), `transparent`, and `opaque` backgrounds.
+
 ## [1.4.27](https://github.com/PixVerseAI/cli/releases/tag/v1.4.27) — 2026-12-07
 
 ### Features

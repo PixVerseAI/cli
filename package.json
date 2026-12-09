@@ -1,6 +1,6 @@
 {
   "name": "pixverse",
-  "version": "1.4.27",
+  "version": "1.4.28",
   "description": "CLI for PixVerse — create AI videos and images from the command line",
   "keywords": [
     "ai",
@@ -30,15 +30,15 @@
   "type": "module",
   "scripts": {},
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1147.0",
-    "@clack/prompts": "^1.7.0",
+    "@aws-sdk/client-s3": "^3.1186.0",
+    "@clack/prompts": "^1.9.0",
     "ali-oss": "6.23.0",
-    "commander": "^15.0.0",
-    "conf": "^15.1.0",
-    "ky": "^2.0.2",
+    "commander": "^15.1.0",
+    "conf": "^16.0.0",
+    "ky": "^2.2.0",
     "picocolors": "^1.1.1",
-    "sharp": "^0.35.3",
-    "uuid": "^14.0.1"
+    "sharp": "^0.35.6",
+    "uuid": "^14.0.3"
   },
   "engines": {
     "node": ">=22.12.0"
