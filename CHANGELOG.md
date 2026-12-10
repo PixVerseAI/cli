@@ -2,6 +2,11 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.4.30](https://github.com/PixVerseAI/cli/releases/tag/v1.4.30) — 2026-12-10
+
+- Support browserless Canvas workflows.
+- Show public generation failure guidance and preserve task IDs for read-only recovery.
+
 ## [1.4.29](https://github.com/PixVerseAI/cli/releases/tag/v1.4.29) — 2026-12-09
 
 ### Features

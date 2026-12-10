@@ -5,7 +5,7 @@
   "cli": {
     "name": "pixverse",
     "package": "pixverse",
-    "version": "1.4.29",
+    "version": "1.4.30",
     "binary": "pixverse",
     "node": ">=22.12.0",
     "description": "PixVerse CLI - generate videos and images from the command line"
@@ -1759,8 +1759,8 @@
     },
     {
       "cmd": "pixverse canvas image",
-      "desc": "Edit an existing Canvas image and attach the results to its source",
-      "children": ["crop", "rotate-mirror", "annotation", "quick-split"]
+      "desc": "Edit an existing Canvas image and attach the results to its source. Annotate in the Canvas web editor.",
+      "children": ["crop", "rotate-mirror", "quick-split"]
     },
     {
       "cmd": "pixverse canvas image crop",
@@ -1782,23 +1782,6 @@
     {
       "cmd": "pixverse canvas image rotate-mirror",
       "desc": "Render and save an image. Parameters: degrees (quarter turns), horizontal, vertical",
-      "run": true,
-      "auth": true,
-      "effect": "mutates_cli_or_remote_state",
-      "args": {
-        "id?": "Canvas project ID (or use --project-id)"
-      },
-      "options": {
-        "--project-id <id>": "Canvas project ID",
-        "--source-node-id <id>": "option",
-        "--node-id <id>": "Fresh result ID or tile ID prefix",
-        "--params <json>": "JSON, file path or - for stdin",
-        "--json": "option"
-      }
-    },
-    {
-      "cmd": "pixverse canvas image annotation",
-      "desc": "Render and save an image. Parameters: objects (brush, rectangle or text), optional sceneSize",
       "run": true,
       "auth": true,
       "effect": "mutates_cli_or_remote_state",
@@ -2048,8 +2031,8 @@
     },
     {
       "cmd": "pixverse canvas document",
-      "desc": "Read, edit and export Canvas editor documents",
-      "children": ["get", "save", "export"]
+      "desc": "Read or save Canvas documents. Export files in the Canvas web editor.",
+      "children": ["get", "save"]
     },
     {
       "cmd": "pixverse canvas document get",
@@ -2081,25 +2064,6 @@
         "--kind <kind>": "video_editor, storyboard_table or 3d_desk",
         "--document <json>": "Complete document as JSON, file path or -",
         "--edit-version <version>": "option"
-      }
-    },
-    {
-      "cmd": "pixverse canvas document export",
-      "desc": "export an editor document",
-      "run": true,
-      "auth": true,
-      "effect": "mutates_cli_or_remote_state",
-      "args": {
-        "id?": "Canvas project ID (or use --project-id)"
-      },
-      "options": {
-        "--project-id <id>": "Canvas project ID",
-        "--node-id <id>": "option",
-        "--json": "option",
-        "--format <format>": "mp4, mp3, png or webm",
-        "--output <path>": "New output file",
-        "--frame <number>": "Timeline frame for PNG export | default: 0",
-        "--camera <id>": "Director camera ID"
       }
     },
     {
