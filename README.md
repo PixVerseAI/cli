@@ -59,36 +59,45 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 
 | Model | `--model` value | Supported create modes | Quality | Duration | Aspect Ratio |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| PixVerse V6 | `v6` | `video` (default), `transition` (2 frames, default), `extend` (default), `reference` (default) | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
-| PixVerse C1 | `pixverse-c1` | `video`, `transition` (2 frames), `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
-| Seedance 2.5 | `seedance-2.5` | `video`, `transition` (2 frames), `reference` | `480p` `720p` `1080p` `2160p` | `4`–`30`s | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
-| Seedance 2.5 Flash | `seedance-2.5-flash` | `video`, `transition` (2 frames), `reference` | `720p` `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
-| Seedance 2.5 Draft | `seedance-2.5-480draft` | `video`, `transition` (2 frames), `reference` | `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
-| Seedance 2.0 Standard | `seedance-2.0-standard` | `video`, `transition` (2 frames), `reference` | `480p` `720p` `1080p` `2160p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | `video`, `transition` (2 frames), `reference` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | `video`, `transition` (2 frames), `reference` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
-| MiniMax H3 | `minimax-h3` | `video`, `transition` (2 frames), `reference` | `768p` `1440p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
-| MiniMax H3 Max | `minimax-h3-max` | `video`, `transition` (2 frames), `reference` | `480p` `768p` `1080p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| PixVerse V7 | `pixverse-v7` | `video` (default), `reference` (default), `edit` (default) | `480p` `720p` `1080p` `1440p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
+| PixVerse V6 | `v6` | `video`, `transition` (default), `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
+| PixVerse C1 | `pixverse-c1` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
+| Seedance 2.5 | `seedance-2.5` | `video`, `transition`, `reference`, `edit` | `480p` `720p` `1080p` `2160p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | `video`, `transition`, `reference`, `edit` | `720p` `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| Seedance 2.5 Draft | `seedance-2.5-480draft` | `video`, `transition`, `reference` | `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| Seedance 2.0 Standard | `seedance-2.0-standard` | `video`, `transition`, `reference`, `edit` | `480p` `720p` `1080p` `2160p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | `video`, `transition`, `reference`, `edit` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | `video`, `transition`, `reference`, `edit` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
+| MiniMax H3 | `minimax-h3` | `video`, `transition`, `reference` | `768p` `1440p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| MiniMax H3 Max | `minimax-h3-max` | `video`, `transition`, `reference` | `480p` `768p` `1080p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | FLUX 3 | `flux-3.0` | `video` | `720p` `1080p` | `5`–`20`s | `auto` `21:9` `2:1` `16:9` `4:3` `1:1` `3:4` `9:16` |
-| Wan 3.0 | `wan-3.0` | `video`, `transition` (2 frames), `reference` | `480p` `720p` `1080p` | `2`–`30`s | `auto` `16:9` `4:3` `1:1` `3:4` `9:16` |
-| HappyWan | `happywan` | `video`, `transition` (2 frames), `reference` | `480p` `720p` `1080p` | `2`–`45`s | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
+| Wan 3.0 | `wan-3.0` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`30`s | `auto` `16:9` `4:3` `1:1` `3:4` `9:16` |
+| HappyWan | `happywan` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`45`s | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | Google Gemini Omni | `gemini-omni-flash` | `video`, `reference` | `720p` | `3`–`10`s | `16:9` `9:16` |
-| Kling 4.0 | `kling-4.0` | `video`, `transition` (2 frames), `reference` | `720p` `1080p` `2160p` | `3`–`30`s | `16:9` `9:16` `1:1` `21:9` |
-| Kling O3 Pro | `kling-o3-pro` | `video`, `transition` (2 frames), `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling O3 Standard | `kling-o3-standard` | `video`, `transition` (2 frames), `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling O3 4K | `kling-o3-4k` | `video`, `transition` (2 frames), `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling 3.0 Pro | `kling-3.0-pro` | `video`, `transition` (2 frames) | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling 3.0 Standard | `kling-3.0-standard` | `video`, `transition` (2 frames) | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling 3.0 4K | `kling-3.0-4k` | `video`, `transition` (2 frames) | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| Kling 4.0 | `kling-4.0` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `3`–`30`s | `16:9` `9:16` `3:4` `4:3` `1:1` `21:9` |
+| Kling O3 Pro | `kling-o3-pro` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| Kling O3 Standard | `kling-o3-standard` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| Kling O3 4K | `kling-o3-4k` | `video` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| Kling 3.0 Pro | `kling-3.0-pro` | `video`, `transition` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| Kling 3.0 Standard | `kling-3.0-standard` | `video`, `transition` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| Kling 3.0 4K | `kling-3.0-4k` | `video` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
 | Grok Imagine 1.5 | `grok-imagine-1.5` | `video` | `480p` `720p` `1080p` | `1`–`15`s | Derived from source image |
-| Grok Imagine | `grok-imagine` | `video`, `extend`, `reference` | `480p` `720p` | `1`–`15`s | `16:9` `4:3` `1:1` `9:16` `3:4` `3:2` `2:3` |
-| Veo 3.1 Lite | `veo-3.1-lite` | `video`, `transition` (2 frames) | `720p` `1080p` | `4` `6` `8`s | `16:9` `9:16` |
-| Veo 3.1 Standard | `veo-3.1-standard` | `video`, `transition` (2 frames) | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
-| Veo 3.1 Fast | `veo-3.1-fast` | `video`, `transition` (2 frames) | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
-| PixVerse V5.6 | `v5.6` | `motion-control` (default) | `360p` `480p` `540p` `720p` `1080p` | — | — |
-| PixVerse V5.5 | `v5.5` | `modify` (default) | `360p` `540p` `720p` | — | — |
+| Grok Imagine | `grok-imagine` | `video`, `reference` | `480p` `720p` | `1`–`15`s | `16:9` `4:3` `1:1` `9:16` `3:4` `3:2` `2:3` |
+| Veo 3.1 Lite | `veo-3.1-lite` | `video`, `transition` | `720p` `1080p` | `4` `6` `8`s | `16:9` `9:16` |
+| Veo 3.1 Standard | `veo-3.1-standard` | `video`, `transition` | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
+| Veo 3.1 Fast | `veo-3.1-fast` | `video`, `transition` | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
 
-> Seedance 2.5 defaults to `720p`, 5 seconds, and `16:9` for generation without a reference video. Text-to-video and reference mode accept `--aspect-ratio auto` in addition to the fixed ratios. Reference requests containing a video default to automatic duration and lock the aspect ratio to `auto`; selecting an integer from 4 through 30 unlocks both automatic and fixed aspect ratios. Reference mode also accepts the optional `--task-type <type>` flag (`auto` by default, `reference`, `edit`, or `extend`) to guide the task intent. Image-to-video uses fixed aspect ratios.
+> PixVerse V7 uses automatic framing for image-to-video. The CLI ignores `--off-peak` for V7.
+>
+> With V7, `create reference` requires at least one image, video, or audio clip. Combine up to 30 images (under 400 MP total), 5 videos, and 5 audio clips. Each clip must be 3–30 seconds, with separate 30-second totals for video and audio. For audio-only input, `--prompt` is optional.
+>
+> With exactly one reference video, duration and aspect ratio default to `auto`, even when you include images or audio. With a single image and no other media, only the aspect ratio defaults to `auto`.
+
+> For `create edit`, the source video determines duration and framing. V7 accepts a 3–30 second source and defaults to 480p. Seedance defaults to 720p and requires a source of at least 4 seconds. The source and additional videos together can run up to 30 seconds for Seedance 2.5 or 15 seconds for Seedance 2.0.
+
+> Seedance 2.5 models use fixed ratios for text-to-video and match the source image for image-to-video and transitions. Reference mode uses fixed ratios without a video. With a video, duration defaults to `auto` and locks framing to `auto`. A fixed duration of 4–30 seconds allows fixed ratios on all three models and automatic framing on Standard and Draft. Audio needs an image or video, including on Flash. Use `--task-type` to select `auto` (default), `reference`, `edit`, or `extend`.
+
+> MiniMax H3 and H3 Max accept reference video and audio clips of 2–15 seconds each. Video and audio each have a separate 15-second total. Each audio clip is rounded up to a whole second before adding it to the total.
 
 > MiniMax H3 text-to-video defaults to `16:9`. Image-to-video forces `auto`; reference mode with images supports both `auto` and fixed aspect ratios and defaults to `auto`.
 
@@ -96,11 +105,19 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 
 > Use FLUX 3 with `create video`. Text-to-video defaults to `16:9`; image-to-video defaults to `auto` while preserving an explicit fixed ratio.
 
-> Wan 3.0 defaults to `720p`, 5 seconds, and `auto`, and is available in video, two-frame transition, and reference creation. Reference accepts up to 10 images, 5 videos, and 5 audios (20 total), including audio-only input. Video and audio reference durations are each limited to 15 seconds in aggregate. With a video reference, duration defaults to `auto`; fixed output duration is limited by `30 - reference video duration`.
+> Wan 3.0 defaults to `720p`, 5 seconds, and `auto`. Reference accepts up to 10 images, 5 videos, and 5 audios (20 total), including audio-only input. Video and audio reference durations are each limited to 15 seconds in aggregate. With a video reference, duration defaults to `auto`; fixed output duration is limited by `30 - reference video duration`.
 
-> Kling resolution is selected by the model ID. Both 4K models support text/image-to-video and two-frame transitions, while only Kling O3 4K supports `create reference`.
+> Kling O3 and 3.0 tiers set the resolution automatically. Standard uses `720p`, Pro uses `1080p`, and 4K uses `2160p`. Both 4K models support `create video` only.
 
-> Reference video editing: V6 accepts up to 10 images and 2 videos (15s total after per-clip rounding); requests with a video use automatic output duration (`auto`). Seedance 2.5 accepts up to 10 videos (30s total); requests with a video default to `auto` but may select a fixed 4–30 seconds. Gemini Omni accepts up to 5 images and 1 video up to 10s; requests with a video use automatic output duration (`auto`). Kling O3 accepts up to 7 images without video or 4 images with 1 video up to 15s (200MB, 2048px per side). Grok Imagine accepts either 1–7 images with normal fixed duration or exactly 1 MP4 video up to 8.7s; video mode locks duration to `auto` and derives aspect ratio from the source video.
+> Veo 3.1 Standard and Fast require an 8-second duration at `1080p`. Gemini Omni Flash defaults to 8 seconds without a reference video.
+
+> Reference video editing
+>
+> - V6 accepts up to 10 images and 2 videos. The 15-second video limit applies to the sum, rounded up once. Video input sets output duration to `auto`.
+> - Seedance 2.5 accepts videos of 4–30 seconds each, up to 30 seconds in total. Audio has a separate 30-second total. Flash audio clips must be 2–30 seconds each.
+> - Gemini Omni Flash accepts up to 5 images and 1 video of up to 10 seconds. A video sets output duration to `auto`.
+> - Kling O3 Standard and Pro accept up to 7 images alone or 4 images with 1 video of up to 15 seconds, 200 MB, and 2048 pixels per side.
+> - Grok Imagine accepts either 1–7 images with a 1–10 second output or 1 MP4 video of up to 8.7 seconds with automatic duration and framing.
 
 > Use Grok Imagine 1.5 with `create video --image <input>`. It supports `480p`, `720p`, and `1080p`, and derives its aspect ratio from the input image.
 
@@ -108,11 +125,12 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 
 ### Image Models (`--model <value>`)
 
-Image `--quality` accepts case-insensitive aliases: `1K` → `1080p`, `2K` → `1440p`, `3K` → `1800p`, `4K` → `2160p`, and `1.5K` → `1.5k`. The selected model must support the corresponding quality.
+Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` → `1.5k`, `2K` → `1440p`, `4K` → `2160p`, and `8K` → `4320p`. The selected model must support the corresponding quality.
 
 | Model | `--model` value | Quality | Aspect Ratio | Max references | Background (`--background`) | Output format (`--output-format`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GPT Image 2.5 Flare _(default)_ | `gpt-image-2.5-flare` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
+| Seedream 5.5 _(default)_ | `seedream-5.5` | `1080p` `1.5k` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 | `auto` `transparent` `opaque` | — |
+| GPT Image 2.5 Flare | `gpt-image-2.5-flare` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
 | GPT Image 2.5 Sunburst | `gpt-image-2.5-sunburst` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
 | GPT Image 2.6 Flare | `gpt-image-2.6-flare` | `1080p` `1440p` `2160p`<br>output format `gif`: `384x384` `512x512` `720x720` `960x960` `512x288` `768x432` `1024x576` `288x512` `432x768` `576x1024` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9`<br>output format `gif`: GIF frame size determines the aspect ratio. | 16<br>output format `svg`: 0 | `auto` `transparent` `opaque`<br>output format `gif`: Valid background values are accepted and omitted from GIF requests.<br>output format `jpeg`: `auto` `opaque` | `png` `jpeg` `webp` `gif` `svg` |
 | GPT Image 2.6 Sunburst | `gpt-image-2.6-sunburst` | `1080p` `1440p` `2160p`<br>output format `gif`: `384x384` `512x512` `720x720` `960x960` `512x288` `768x432` `1024x576` `288x512` `432x768` `576x1024` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9`<br>output format `gif`: GIF frame size determines the aspect ratio. | 16<br>output format `svg`: 0 | `auto` `transparent` `opaque`<br>output format `gif`: Valid background values are accepted and omitted from GIF requests.<br>output format `jpeg`: `auto` `opaque` | `png` `jpeg` `webp` `gif` `svg` |
@@ -125,12 +143,11 @@ Image `--quality` accepts case-insensitive aliases: `1K` → `1080p`, `2K` → `
 | MiniMax H3 Image | `minimax-h3-image` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 16 | — | `png` `jpeg` `webp` |
 | Nano Banana Pro | `gemini-3.0` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 9 | — | — |
 | Nano Banana | `gemini-2.5-flash` | `1080p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 3 | — | — |
-| Seedream 5.5 | `seedream-5.5` | `1080p` `1.5k` `1440p` `1800p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 | `auto` `transparent` `opaque` | — |
 | Seedream 5.0 Pro | `seedream-5.0-pro` | `1080p` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 | — | — |
 | Seedream 4.0 | `seedream-4.0` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 6 | — | — |
 | Krea 3 | `krea-3` | `1080p` `1440p` `2160p` | `1:1` `4:5` `3:4` `2:3` `9:16` `5:4` `4:3` `3:2` `16:9` `21:9`<br>has reference image `true`: `1:1` `4:5` `3:4` `2:3` `9:16` `5:4` `4:3` `3:2` `16:9` `21:9` `auto` | 8 | — | — |
 | Krea 2 | `krea-2` | `1080p` | `1:1` `4:3` `3:2` `16:9` `2.35:1` `4:5` `3:4` `2:3` `9:16` | 1 | — | — |
-| Kling Image 4.0 | `kling-image-4.0` | `1440p` `2160p` `4320p` | `auto` `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 10 | — | — |
+| Kling Image 4.0 | `kling-image-4.0` | `1440p` `2160p` `4320p`<br>Long images `1080p` `1440p` | `auto` `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9`<br>Long images Automatic | 10<br>Webpage 2<br>E-commerce 3 | — | — |
 | Kling Image O3 | `kling-image-o3` | `1080p` `1440p` `2160p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 10 | — | — |
 | Kling Image V3 | `kling-image-v3` | `1080p` `1440p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 1 | — | — |
 
@@ -150,15 +167,15 @@ Image `--quality` accepts case-insensitive aliases: `1K` → `1080p`, `2K` → `
 
 ### Music Models (`create music --model <value>`)
 
-| Model | `--model` value | Provider | Duration | Capabilities |
-| :--- | :--- | :--- | :--- | :--- |
-| MiniMax Music 3.0 | `music-3.0` | MiniMax | `10`–`240`s | lyrics, auto lyrics, instrumental |
-| MiniMax Music 2.6 _(default)_ | `music-2.6` | MiniMax | `10`–`240`s | lyrics, auto lyrics, instrumental |
-| ElevenLabs Music V2 | `music-v2` | ElevenLabs | `10`–`240`s | lyrics, auto lyrics, instrumental |
-| ElevenLabs Music | `music-v1` | ElevenLabs | `10`–`240`s | lyrics, auto lyrics, instrumental |
-| Google Lyria 3 Pro | `lyria-3-pro-preview` | Google | `10`–`240`s | auto lyrics, instrumental, image references |
+| Model | `--model` value | Provider | Capabilities |
+| :--- | :--- | :--- | :--- |
+| MiniMax Music 3.0 | `music-3.0` | MiniMax | lyrics, auto lyrics, instrumental |
+| MiniMax Music 2.6 _(default)_ | `music-2.6` | MiniMax | lyrics, auto lyrics, instrumental |
+| ElevenLabs Music V2 | `music-v2` | ElevenLabs | auto lyrics, instrumental |
+| ElevenLabs Music | `music-v1` | ElevenLabs | auto lyrics, instrumental |
+| Google Lyria 3 Pro | `lyria-3-pro-preview` | Google | auto lyrics, instrumental, image references |
 
-> Browse the live music model catalog with `pixverse music models`.
+> All music models use automatic duration. Browse the live music model catalog with `pixverse music models`.
 
 ---
 
@@ -175,9 +192,9 @@ pixverse create image
 
 The wizard guides you through prompt, model, quality, aspect ratio, and other options step by step.
 
-Local image inputs larger than `1920x1920` or `5MB` are automatically resized/compressed before upload. Remote image URLs are validated by the backend as-is.
+The CLI resizes and compresses JPEG, PNG, and WebP images as needed before upload. The default limits are `4096x4096` and 20 MB per image. V6 uses `1920x1920` and 5 MB per image.
 
-Video uploads default to a 50 MB limit. Kling O3 reference videos retain their
+Video uploads default to a 50 MB limit. Kling O3 and Kling 4.0 reference videos retain their
 200 MB limit, and template inputs use their declared limits. Shared API requests
 default to a 60-second timeout; `--timeout` controls generation polling separately.
 
@@ -188,12 +205,11 @@ pixverse create video --prompt "A cat walking on Mars" --model v6 --quality 720p
 
 # Seedance 2.5 supports integer durations from 4 through 30 seconds
 pixverse create video --prompt "A slow aerial orbit around an alpine lake" --model seedance-2.5 --quality 720p --duration 12 --aspect-ratio 21:9
-
-# Seedance 2.5 can let the model determine the text-to-video aspect ratio
-pixverse create video --prompt "A cinematic landscape revealed through fog" --model seedance-2.5 --aspect-ratio auto
 ```
 
 ### Text inputs: literal, a file, or stdin
+
+For video and image generation, the service checks the model-specific prompt length. The CLI sends the full prompt.
 
 Text-input flags — `--prompt` on commands that accept a prompt, `--text` (`create voice`), and `--lyrics` (`create music`) — accept three forms:
 
@@ -215,8 +231,8 @@ pixverse create music --prompt "Bright synth-pop" --lyrics ./lyrics.txt
 ```bash
 pixverse create video --prompt "Slow zoom in" --image ./photo.png
 
-# Seedance 2.5 image-to-video preserves an explicitly selected fixed ratio
-pixverse create video --prompt "The subject turns toward the camera" --image ./portrait.png --model seedance-2.5 --aspect-ratio 4:3
+# Seedance 2.5 matches the source image aspect ratio
+pixverse create video --prompt "The subject turns toward the camera" --image ./portrait.png --model seedance-2.5
 ```
 
 ### Text to Image
@@ -234,13 +250,22 @@ pixverse create image --model gemini-nano-banana-2.1 --detail-level high --promp
 pixverse create image --prompt "Turn this into a watercolor painting" --image ./photo.png
 ```
 
+### Kling Image 4.0 layouts
+
+`--image-layout` defaults to `normal`. Long images use automatic framing and support `1080p` (default) or `1440p`. Use `webpage` with 0–2 reference images or `ecommerce_short`, `ecommerce_medium`, or `ecommerce_long` with 1–3 product images.
+
+```bash
+pixverse create image -m kling-image-4.0 --image-layout webpage --prompt "A landing page for a coastal hotel"
+pixverse create image -m kling-image-4.0 --image-layout ecommerce_medium --image ./watch.png --prompt "A product page for this watch"
+```
+
 ### Other Creation Modes
 
 ```bash
-# Create a transition between the first and last frame
+# Pass the first and last frames in order
 pixverse create transition --images ./first.png ./last.png
 
-# Seedance 2.5 transition uses exactly 2 frames
+# Seedance 2.0 and 2.5, MiniMax H3 and H3 Max, Wan 3.0, HappyWan and Kling 4.0 require a prompt
 pixverse create transition -m seedance-2.5 --images ./first.png ./last.png --prompt "A seamless transformation"
 
 # Generate speech audio from text (text-to-speech)
@@ -251,7 +276,7 @@ pixverse voice presets --model speech-2.8-hd
 
 # Generate music audio from a prompt
 pixverse create music --prompt "A cinematic pop song with bright synths" --auto-lyrics
-pixverse create music --prompt "Uplifting piano theme" --instrumental --duration-seconds 60
+pixverse create music --prompt "Uplifting piano theme" --instrumental
 # Lyrics-capable models require lyrics unless --auto-lyrics or --instrumental is used:
 # (--lyrics takes a literal string, a local file path, or - for stdin)
 pixverse create music --prompt "Bright synth-pop, uplifting mood" --lyrics ./lyrics.txt
@@ -260,14 +285,14 @@ pixverse create music -m lyria-3-pro-preview --prompt "Instrumental orchestral c
 # Browse available music models:
 pixverse music models
 
-# Extend video duration
-pixverse create extend --video <video_id>
-
-# Modify an existing video
-pixverse create modify --video <video_id> --prompt "Change the background to a beach"
-
 # Upscale video resolution
 pixverse create upscale --video <video_id> --quality 2160p
+
+# Edit a video with a prompt
+pixverse create edit --video ./clip.mp4 --prompt "Turn the afternoon light into a sunset"
+
+# @video1 is the source. Additional Seedance video references start at @video2.
+pixverse create edit -m seedance-2.5 --video ./clip.mp4 --videos ./style.mp4 --prompt "Match the colors of @video1 to @video2"
 
 # Generate video from image references (V6 accepts up to 10 images)
 pixverse create reference -m v6 --images ./char1.png ./char2.png --prompt "Two friends walking in a park"
@@ -278,8 +303,8 @@ pixverse create reference -m v6 --videos ./shot1.mp4 ./shot2.mov --duration auto
 # Gemini Omni defaults to automatic duration with its single source video (up to 10s)
 pixverse create reference -m gemini-omni-flash --images ./style.png --videos ./source.mp4 --prompt "Keep @video1's motion and apply @image1's style"
 
-# Kling O3 4K accepts up to 4 images when a video is present (video ≤ 15s, 200MB, 2048px per side)
-pixverse create reference -m kling-o3-4k --images ./character.png --videos ./motion.mov --prompt "Use @image1 as the subject in @video1"
+# Kling O3 Pro accepts up to 4 images when a video is present (video ≤ 15s, 200MB, 2048px per side)
+pixverse create reference -m kling-o3-pro --images ./character.png --videos ./motion.mov --prompt "Use @image1 as the subject in @video1"
 
 # Grok Imagine accepts images or one MP4 video, but not both (video ≤ 8.7s)
 pixverse create reference -m grok-imagine --videos ./source.mp4 --prompt "Replace the background with a desert"
@@ -304,9 +329,6 @@ pixverse create reference -m minimax-h3-max --images ./char.png --videos ./motio
 # Wan 3.0 reference — mixed inputs or audio-only, with automatic output duration when video is present
 pixverse create reference -m wan-3.0 --videos ./motion.mp4 --audios ./voice.mp3 --duration auto --prompt "Follow @video1 and @audio1"
 
-# Motion control — character image + motion reference video
-pixverse create motion-control --image ./character.png --video ./dance.mp4
-
 # Create from a template/effect
 pixverse create template --template-id 12345 --image ./photo.png
 ```
@@ -322,7 +344,7 @@ pixverse create seedance-final --video-id <draft_video_id> --quality 2160p --no-
 pixverse task wait <final_video_id> --json
 ```
 
-Draft also supports `create reference` and two-image `create transition`.
+Draft also supports `create reference` and `create transition`.
 Task JSON includes `seedance_draft` with stage, expiry, permission,
 and related video IDs. The CLI submits the Draft ID directly. The Final creation
 service checks eligibility and expiry at submission and inherits the other generation parameters. Each accepted Final submission creates a new
@@ -330,10 +352,8 @@ paid task; the CLI never automatically retries it. After a timeout, query the
 task instead of submitting again. Ordinary `seedance-2.5 --quality 480p` does not
 create a Draft.
 
-Final supports `--relax-mode` (or `--relax-mode true`) to enable Relax mode and
-`--no-relax-mode` (or `--relax-mode false`) to disable it. If omitted, no Relax
-field is sent; the Draft setting is not inherited. CN always omits this field.
-Account entitlement is validated by the backend.
+Use `--relax-mode` or `--no-relax-mode` to set Relax mode for the Final.
+The Final does not inherit the Draft setting. The service checks eligibility.
 
 Voice speed is model-specific:
 
@@ -698,12 +718,14 @@ and fill any remaining optional slots from left to right. Empty arguments are
 accepted only when they match this mapping, for example
 `--image "" ./required.png` for optional-then-required image slots.
 
-Use `--video` or `--prompt` for the corresponding input slots exposed by the
-template. Templates with fixed output settings use their preset generation
-parameters. Templates with ordered input fields return `outputs` with media IDs
-and types; the CLI waits for each image/video
-output unless `--no-wait` is set. Use `task status` / `task wait` with those
-media IDs to check results later.
+Use `--video` only for a template with a video slot in `input_fields`. For
+ordinary effects, supply the required images with `--image`. Use `--prompt`
+when the template accepts text.
+
+Templates with fixed output settings use their preset generation parameters.
+Templates with ordered input fields return `outputs` with media IDs and types.
+The CLI waits for each image or video unless `--no-wait` is set. Use
+`task status` or `task wait` with those media IDs to check results later.
 
 ### Workspaces
 
@@ -812,12 +834,10 @@ pixverse asset download "$VID" --dest ./output/
 | `create transition`          | Create transitions between keyframes                                                |
 | `create voice`               | Generate speech audio from text (text-to-speech)                                    |
 | `create music`               | Generate music audio from a prompt                                                  |
-| `create extend`              | Extend video duration                                                               |
-| `create modify`              | Modify an existing video                                                            |
 | `create seedance-final`      | Create a 1080p or 4K Final from an eligible Seedance Draft                          |
 | `create upscale`             | Upscale video resolution                                                            |
 | `create reference`           | Create or edit a video with reference media                                         |
-| `create motion-control`      | Motion control with character image + reference video                               |
+| `create edit`                | Edit a source video with a prompt and optional reference media                      |
 | `create template`            | Create from a template/effect                                                       |
 | `capabilities`               | Show the installed static CLI capability bundle                                     |
 | `capabilities create`        | Show structured Create modes, models, parameters, defaults, and limits              |
@@ -890,7 +910,7 @@ pixverse asset download "$VID" --dest ./output/
 | `--json`              | Output as JSON                                            |
 | `-p`                  | Print mode (alias for `--json`)                           |
 | `--workspace-id <id>` | Override active workspace for this command (0 = personal) |
-| `--region <region>`   | Service region: `global` or `cn` (default: `global`)      |
+| `--region <region>`   | Select the service region (`global` or `cn`)              |
 | `-V, --version`       | Show CLI version                                          |
 | `-h, --help`          | Show help for any command                                 |
 
@@ -934,7 +954,7 @@ npx skills add https://github.com/pixverseai/skills --skill pixverse-ai-image-an
 Skills include:
 
 - Per-model parameter constraints (which models support which modes, quality levels, durations, aspect ratios)
-- End-to-end workflow pipelines (text-to-video, storyboard-to-video, video production, motion control, etc.)
+- End-to-end workflows for text-to-video, storyboard-to-video, and video production
 - Prompt optimization techniques for better generation quality
 - Batch creation patterns and error handling strategies
 

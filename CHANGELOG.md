@@ -2,6 +2,20 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.0](https://github.com/PixVerseAI/cli/releases/tag/v1.5.0) — 2026-12-15
+
+### Features
+
+- Add PixVerse V7 (`--model pixverse-v7`) as the default model for `create video` and `create reference`. Generate 3–60 seconds of video at 480p, 720p, 1080p, or 1440p.
+- Combine images, videos, and audio in a single V7 reference request. With audio alone, `--prompt` is optional.
+- Add `create edit` for PixVerse V7, Seedance 2.5, and Seedance 2.0. Use `--video` to select the source video and `--prompt` to describe the edit.
+
+### Breaking Changes
+
+- Remove `create extend`, `create modify`, and `create motion-control`. To edit a video, use `create edit --video`.
+- Use `create template --video` only with templates that have a video input.
+- `create music` now sets the duration automatically and ignores `--duration-seconds` and `--no-duration-auto`.
+
 ## [1.4.30](https://github.com/PixVerseAI/cli/releases/tag/v1.4.30) — 2026-12-10
 
 - Support browserless Canvas workflows.
