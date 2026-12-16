@@ -59,8 +59,8 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 
 | Model | `--model` value | Supported create modes | Quality | Duration | Aspect Ratio |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| PixVerse V7 | `pixverse-v7` | `video` (default), `reference` (default), `edit` (default) | `480p` `720p` `1080p` `1440p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
-| PixVerse V6 | `v6` | `video`, `transition` (default), `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
+| PixVerse V7 | `pixverse-v7` | `video` (default), `transition` (default), `reference` (default), `edit` (default) | `480p` `720p` `1080p` `1440p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
+| PixVerse V6 | `v6` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | PixVerse C1 | `pixverse-c1` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | Seedance 2.5 | `seedance-2.5` | `video`, `transition`, `reference`, `edit` | `480p` `720p` `1080p` `2160p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | `video`, `transition`, `reference`, `edit` | `720p` `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
@@ -74,6 +74,7 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | Wan 3.0 | `wan-3.0` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`30`s | `auto` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | HappyWan | `happywan` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`45`s | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | Google Gemini Omni | `gemini-omni-flash` | `video`, `reference` | `720p` | `3`–`10`s | `16:9` `9:16` |
+| Kling 4.5 Preview | `kling-4.5-preview` | `video`, `transition` | `480p` `1080p` | `3`–`45`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` |
 | Kling 4.0 | `kling-4.0` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `3`–`30`s | `16:9` `9:16` `3:4` `4:3` `1:1` `21:9` |
 | Kling O3 Pro | `kling-o3-pro` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
 | Kling O3 Standard | `kling-o3-standard` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
@@ -116,7 +117,7 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 > - V6 accepts up to 10 images and 2 videos. The 15-second video limit applies to the sum, rounded up once. Video input sets output duration to `auto`.
 > - Seedance 2.5 accepts videos of 4–30 seconds each, up to 30 seconds in total. Audio has a separate 30-second total. Flash audio clips must be 2–30 seconds each.
 > - Gemini Omni Flash accepts up to 5 images and 1 video of up to 10 seconds. A video sets output duration to `auto`.
-> - Kling O3 Standard and Pro accept up to 7 images alone or 4 images with 1 video of up to 15 seconds, 200 MB, and 2048 pixels per side.
+> - Kling O3 Standard and Pro accept up to 7 images alone or 4 images with 1 video of up to 15 seconds.
 > - Grok Imagine accepts either 1–7 images with a 1–10 second output or 1 MP4 video of up to 8.7 seconds with automatic duration and framing.
 
 > Use Grok Imagine 1.5 with `create video --image <input>`. It supports `480p`, `720p`, and `1080p`, and derives its aspect ratio from the input image.
@@ -194,8 +195,8 @@ The wizard guides you through prompt, model, quality, aspect ratio, and other op
 
 The CLI resizes and compresses JPEG, PNG, and WebP images as needed before upload. The default limits are `4096x4096` and 20 MB per image. V6 uses `1920x1920` and 5 MB per image.
 
-Video uploads default to a 50 MB limit. Kling O3 and Kling 4.0 reference videos retain their
-200 MB limit, and template inputs use their declared limits. Shared API requests
+Video uploads default to 200 MiB per file. The backend validates video dimensions
+for each model. Template inputs use their declared limits. Shared API requests
 default to a 60-second timeout; `--timeout` controls generation polling separately.
 
 ### Text to Video
@@ -303,7 +304,7 @@ pixverse create reference -m v6 --videos ./shot1.mp4 ./shot2.mov --duration auto
 # Gemini Omni defaults to automatic duration with its single source video (up to 10s)
 pixverse create reference -m gemini-omni-flash --images ./style.png --videos ./source.mp4 --prompt "Keep @video1's motion and apply @image1's style"
 
-# Kling O3 Pro accepts up to 4 images when a video is present (video ≤ 15s, 200MB, 2048px per side)
+# Kling O3 Pro accepts up to 4 images when a video is present (video ≤ 15s)
 pixverse create reference -m kling-o3-pro --images ./character.png --videos ./motion.mov --prompt "Use @image1 as the subject in @video1"
 
 # Grok Imagine accepts images or one MP4 video, but not both (video ≤ 8.7s)

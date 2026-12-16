@@ -2,6 +2,11 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.1](https://github.com/PixVerseAI/cli/releases/tag/v1.5.1) — 2026-12-16
+
+- Add Kling 4.5 Preview (`--model kling-4.5-preview`) to `create video` and `create transition`. Choose 480p or 1080p and 3–45 seconds. The default is 480p for 10 seconds. Prompts are optional for image-to-video and two-frame transitions.
+- Use PixVerse V7 by default for `create transition`. Pass the first and last frames with `--images` to generate a 3–60 second video with an optional prompt.
+
 ## [1.5.0](https://github.com/PixVerseAI/cli/releases/tag/v1.5.0) — 2026-12-15
 
 ### Features
