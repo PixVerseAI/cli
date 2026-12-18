@@ -62,12 +62,14 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | PixVerse V7 | `pixverse-v7` | `video` (default), `transition` (default), `reference` (default), `edit` (default) | `480p` `720p` `1080p` `1440p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
 | PixVerse V6 | `v6` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | PixVerse C1 | `pixverse-c1` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
+| Seedance 2.6 | `seedance-2.6` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `4`–`30`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` `auto` |
 | Seedance 2.5 | `seedance-2.5` | `video`, `transition`, `reference`, `edit` | `480p` `720p` `1080p` `2160p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | `video`, `transition`, `reference`, `edit` | `720p` `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | Seedance 2.5 Draft | `seedance-2.5-480draft` | `video`, `transition`, `reference` | `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | Seedance 2.0 Standard | `seedance-2.0-standard` | `video`, `transition`, `reference`, `edit` | `480p` `720p` `1080p` `2160p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | `video`, `transition`, `reference`, `edit` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | `video`, `transition`, `reference`, `edit` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
+| Muse Video 2 | `muse-video-2` | `video`, `reference`, `edit` | `720p` | `4`–`30`s | `16:9` `9:16` `1:1` `4:3` `3:4` `21:9` `auto` |
 | MiniMax H3 | `minimax-h3` | `video`, `transition`, `reference` | `768p` `1440p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | MiniMax H3 Max | `minimax-h3-max` | `video`, `transition`, `reference` | `480p` `768p` `1080p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | FLUX 3 | `flux-3.0` | `video` | `720p` `1080p` | `5`–`20`s | `auto` `21:9` `2:1` `16:9` `4:3` `1:1` `3:4` `9:16` |
@@ -151,12 +153,15 @@ Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` 
 | Kling Image 4.0 | `kling-image-4.0` | `1440p` `2160p` `4320p`<br>Long images `1080p` `1440p` | `auto` `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9`<br>Long images Automatic | 10<br>Webpage 2<br>E-commerce 3 | — | — |
 | Kling Image O3 | `kling-image-o3` | `1080p` `1440p` `2160p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 10 | — | — |
 | Kling Image V3 | `kling-image-v3` | `1080p` `1440p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 1 | — | — |
+| Midjourney V8.2 | `midjourney-v8.2` | `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `4:5` `5:4` `21:9` | 4 | — | — |
+| Niji V7 | `midjourney-niji-v7` | `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `4:5` `5:4` `21:9` | 4 | — | — |
 
 ### Voice / TTS Models (`create voice --model <value>`)
 
 | Model | `--model` value | Provider | Speed |
 | :--- | :--- | :--- | :--- |
-| MiniMax Speech 2.8 HD _(default)_ | `speech-2.8-hd` | MiniMax | `0.5`–`2` |
+| Seed Audio 1.5 _(default)_ | `seed-audio-1-5` | volcengine | `-50`–`100` |
+| MiniMax Speech 2.8 HD | `speech-2.8-hd` | MiniMax | `0.5`–`2` |
 | MiniMax Speech 2.8 Turbo | `speech-2.8-turbo` | MiniMax | `0.5`–`2` |
 | Eleven v4 | `eleven-v4` | ElevenLabs | — |
 | Eleven v4 Turbo | `eleven-v4-turbo` | ElevenLabs | — |
@@ -269,7 +274,10 @@ pixverse create transition --images ./first.png ./last.png
 # Seedance 2.0 and 2.5, MiniMax H3 and H3 Max, Wan 3.0, HappyWan and Kling 4.0 require a prompt
 pixverse create transition -m seedance-2.5 --images ./first.png ./last.png --prompt "A seamless transformation"
 
-# Generate speech audio from text (text-to-speech)
+# Quote standalone sound by prompt length. Remove --quote-only to generate audio.
+pixverse create voice --model seed-audio-1-5 --text 'A calm voice says “Hello world” over gentle rain.' --quote-only
+
+# Generate speech with a specific preset voice
 pixverse create voice --text "Hello world" --voice-id <preset_voice_id> --output ./out.mp3
 # Browse available models / preset voices:
 pixverse voice models
@@ -360,6 +368,7 @@ Voice speed is model-specific:
 
 | Model | Default | Valid range | CLI flag |
 | :--- | :--- | :--- | :--- |
+| `seed-audio-1-5` | `0` | `-50`–`100` | `--speed` |
 | `speech-2.8-hd` | `1` | `0.5`–`2` | `--speed` |
 | `speech-2.8-turbo` | `1` | `0.5`–`2` | `--speed` |
 | `eleven-v4` | — | Not supported | — |
@@ -400,6 +409,11 @@ pixverse miniapps list
 # Show a MiniApp's details + its parameter schema (what to put in --params)
 pixverse miniapps info magic_extend          # add --json for the machine-readable params_schema
 
+# Quote synchronized sound by video duration (4–360 seconds, MP4/MOV, up to 200 MiB).
+pixverse miniapps quote --id sound_effect_generator --params '{"model":"seed-audio-1-5","video":"./scene.mp4","sound_effect_content":"Footsteps on gravel and distant thunder"}' --json
+# Save the returned args object as args.json. Use cost_credits and pricing_version from the quote.
+pixverse miniapps create --id sound_effect_generator --params ./args.json --quoted-credits "$CREDITS" --quoted-pricing-version "$VERSION" --audio-only --output ./track.mp3
+
 # Create a MiniApp project — --id and --params are required; --params takes JSON (a literal, a file path, or - for stdin)
 pixverse miniapps create --id magic_extend --params '{"image":"<media-path>","ratio":"16:9","quality":"720p"}'
 pixverse miniapps create --id image_region_editor --params ./args.json
@@ -412,7 +426,7 @@ pixverse asset download <project_id> --type miniapps --dest ./out/
 pixverse asset delete <project_id> --type miniapps
 ```
 
-Media fields inside `--params` must be **media paths** — the `path` returned by
+Seed Audio video sound also accepts local video and reference audio files. For other apps, media fields inside `--params` must be **media paths** — the `path` returned by
 `asset upload`. Upload first with `pixverse asset upload <file>`, then use the
 returned `path` in `--params`.
 
@@ -931,7 +945,9 @@ pixverse capabilities create video --model v6 --json
 ```
 
 The file uses a normalized compact encoding to avoid repeating shared
-parameters and model metadata. `capabilities create` expands the selected mode
+parameters and model metadata. When a model parameter has a `description_ref`,
+use it as a zero-based index into `capability_domains.create.shared_descriptions`.
+`capabilities create` expands the selected mode
 and model into a query-ready structure.
 
 Canvas node schemas and route mappings are queried live instead of being

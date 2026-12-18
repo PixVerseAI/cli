@@ -2,6 +2,21 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.2](https://github.com/PixVerseAI/cli/releases/tag/v1.5.2) — 2026-12-18
+
+### Features
+
+- Add Seedance 2.6 (`--model seedance-2.6`) to `create video`, `create transition`, and `create reference`. Generate 4–30 seconds at 720p, 1080p, or 2160p. Reference inputs support up to 30 images, 10 videos, and 10 audio clips.
+- Add Muse Video 2 (`--model muse-video-2`) to `create video`, `create reference`, and `create edit`. Generate 4–30 seconds at 720p. With multiple video inputs, `create reference` edits the first video and uses the rest as references.
+- Generate images with Midjourney V8.2 (`--model midjourney-v8.2`) or Niji V7 (`--model midjourney-niji-v7`) in `create image`. Use up to four reference images and upscale the results.
+- Use Seed Audio 1.5 by default for standalone speech, effects and ambience where available. Quote with `create voice --quote-only` and add an image or up to six audio references. Preset voices still use TTS.
+- Quote synchronized sound for 4–360 second videos with `miniapps quote --id sound_effect_generator`. Create a project with the quoted price and download the separate track with `--audio-only`.
+
+### Fixes
+
+- Show duration and framing options for the selected reference inputs and warn when the CLI adjusts the requested duration.
+- Recover completed Mini App media from project details and display Level 10 membership correctly.
+
 ## [1.5.1](https://github.com/PixVerseAI/cli/releases/tag/v1.5.1) — 2026-12-16
 
 - Add Kling 4.5 Preview (`--model kling-4.5-preview`) to `create video` and `create transition`. Choose 480p or 1080p and 3–45 seconds. The default is 480p for 10 seconds. Prompts are optional for image-to-video and two-frame transitions.
