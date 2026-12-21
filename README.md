@@ -63,6 +63,7 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | PixVerse V6 | `v6` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | PixVerse C1 | `pixverse-c1` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | Seedance 2.6 | `seedance-2.6` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `4`–`30`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` `auto` |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | `video`, `transition`, `reference` | `720p` `1080p` | `4`–`30`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` `auto` |
 | Seedance 2.5 | `seedance-2.5` | `video`, `transition`, `reference`, `edit` | `480p` `720p` `1080p` `2160p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | `video`, `transition`, `reference`, `edit` | `720p` `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
 | Seedance 2.5 Draft | `seedance-2.5-480draft` | `video`, `transition`, `reference` | `480p` | `4`–`30`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |

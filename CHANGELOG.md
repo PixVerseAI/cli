@@ -2,6 +2,12 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.3](https://github.com/PixVerseAI/cli/releases/tag/v1.5.3) — 2026-12-21
+
+### Features
+
+- Add Seedance 2.6 Flash (`--model seedance-2.6-flash`) to `create video`, `create transition`, and `create reference`. Generate 4–30 seconds of video at 720p or 1080p. Use up to 10 images, 5 videos, and 5 audio clips as references.
+
 ## [1.5.2](https://github.com/PixVerseAI/cli/releases/tag/v1.5.2) — 2026-12-18
 
 ### Features
