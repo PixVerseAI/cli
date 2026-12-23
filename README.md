@@ -78,6 +78,7 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | HappyWan | `happywan` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`45`s | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | Google Gemini Omni | `gemini-omni-flash` | `video`, `reference` | `720p` | `3`–`10`s | `16:9` `9:16` |
 | Kling 4.5 Preview | `kling-4.5-preview` | `video`, `transition` | `480p` `1080p` | `3`–`45`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` |
+| Kling 4.5 Preview Draft | `kling-4.5-preview-480draft` | `video`, `transition` | `480p` `1080p` | `3`–`45`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` |
 | Kling 4.0 | `kling-4.0` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `3`–`30`s | `16:9` `9:16` `3:4` `4:3` `1:1` `21:9` |
 | Kling O3 Pro | `kling-o3-pro` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
 | Kling O3 Standard | `kling-o3-standard` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
@@ -355,8 +356,8 @@ pixverse task wait <final_video_id> --json
 ```
 
 Draft also supports `create reference` and `create transition`.
-Task JSON includes `seedance_draft` with stage, expiry, permission,
-and related video IDs. The CLI submits the Draft ID directly. The Final creation
+Task JSON includes `video_draft` with stage, expiry, permission,
+and related video IDs. The legacy `seedance_draft` key carries the same data. The CLI submits the Draft ID directly. The Final creation
 service checks eligibility and expiry at submission and inherits the other generation parameters. Each accepted Final submission creates a new
 paid task; the CLI never automatically retries it. After a timeout, query the
 task instead of submitting again. Ordinary `seedance-2.5 --quality 480p` does not
@@ -468,6 +469,10 @@ Pass the project ID after the command:
 
 ```bash
 pixverse canvas graph get 123456789 --json
+
+# Read each use of a source in a composition, including repeated cuts
+pixverse canvas graph get 123456789 --view usage --json
+pixverse canvas graph get 123456789 --view usage --if-revision "$REVISION" --json
 pixverse canvas node get 123456789 --node-id image_01 --json
 pixverse canvas node get 123456789 --node-ids image_01,video_02 --json
 pixverse canvas node schema --node-types script,image_generate --max-response-bytes 65536 --json
@@ -602,7 +607,20 @@ Important constraints:
 
 - A `video_compose` node references completed source media only through
   `payload.tracks`. Omit `depends_on` entirely; composition timeline materials
-  do not create Canvas dependency edges.
+  do not create Canvas dependency edges. Use one continuous video track
+  starting at zero and any number of overlapping audio tracks. Reference a
+  ready, unchanged source as `material: {"node_id":"source_1"}`. Times are
+  non-negative integer milliseconds. Match `clip` and `timeline` lengths.
+  For video and audio, omit `clip.to` to infer it from the timeline duration.
+  Images require both clip bounds.
+- Track and segment IDs are optional, up to 128 characters, and unique within
+  their respective groups in the composition. Both support `volume` from 0 to 2.
+  Segment volume overrides the track default. Zero mutes the segment.
+- The `usage` view returns `sources` and one `occurrences` entry per segment.
+  Keep the previous result when `unchanged` is true. If the service lacks
+  this view, use the full graph. Use the full graph before editing.
+- Check `layout_preview` on patch dry-run and apply when available. It includes
+  the effective node size, position and possible overlaps.
 - `dispatch` and `graph reconcile` require explicit node IDs and the current
   `edit_version` to select the batch to start or recover.
 - Dispatch states `partial` and `failed` return a non-zero exit code. Add
@@ -643,6 +661,10 @@ pixverse task status --ids 123,456,789 --type video --json
 pixverse task wait <id>
 ```
 
+In single and batch `task status --json` results, reuse `path` only when
+present on a completed result. A null path can mean that only a delivery URL
+is available. Keep the existing task ID for follow-up checks and downloads.
+
 ### Asset Management
 
 ```bash
@@ -654,6 +676,13 @@ pixverse asset list --type audio --source upload
 pixverse asset list --type miniapps           # MiniApp projects
 pixverse asset list --source upload
 pixverse asset list --source create --off-peak
+pixverse asset list --type audio --source all --all-pages --json
+
+# Preview display names, then apply the same selection
+pixverse asset rename 42 "Opening shot" --type video --source create --platform web --json
+pixverse asset rename 42 "Opening shot" --type video --source create --platform web --apply --json
+pixverse asset rename --batch names.json --json
+pixverse asset rename --batch names.json --apply --json
 
 # Upload a local file or URL to asset library
 pixverse asset upload ./photo.png
@@ -678,6 +707,35 @@ pixverse asset delete <id> --type audio
 pixverse asset delete <id> --source upload --type image
 ```
 
+`asset rename` changes library display names. Use the created media ID or
+the upload's asset ID. Generated images without a platform use the unique
+platform returned by history, including `app`. Specify `--platform web` or
+`--platform app` to restrict the selection. Other assets default to `web`,
+including CLI creations. These rules also apply to batch rows. A batch accepts an array
+as JSON, a file or stdin (`--batch -`). Each ID must be a quoted positive decimal
+integer within the unsigned 64-bit range. IDs above JavaScript's safe integer
+range are returned as strings. Names may contain up to 255 characters.
+For example, `names.json` can contain the following two changes.
+
+```json
+[
+  {"id":"42","type":"video","source":"create","platform":"web","name":"Opening shot"},
+  {"id":"17","type":"audio","source":"upload","name":"Intro music"}
+]
+```
+
+Review `results` before using `--apply`. Writes are independent. Check
+`renamed`, `unchanged`, `not_found`, `failed`, `not_attempted` and `unverified`
+per row. An incomplete operation exits nonzero. Recheck current names before
+retrying unresolved rows. The CLI reads back names after writing.
+A session, region or workspace change stops the batch. Check the original
+workspace for any writes marked `unverified` before retrying them.
+
+If a download loses its receipt, check for a complete local file first.
+Otherwise use `asset download` with the same ID, type and a free destination.
+Downloads stage data privately and publish the file without overwriting an
+existing target. A retry starts a new transfer of the same media.
+
 ### Saved Folders
 
 ```bash
@@ -686,7 +744,10 @@ pixverse saved list
 
 # List items in a folder (default folder if omitted)
 pixverse saved items
+pixverse saved items <folder_id> --type audio --json
 pixverse saved items <folder_id> --type image --source upload
+pixverse saved items <folder_id> --type all --source all --all-pages --json
+pixverse saved items <folder_id> --all-pages --with-identity --json
 
 # Create a new folder
 pixverse saved new "My Collection"
@@ -696,13 +757,44 @@ pixverse saved rename <folder_id> "New Name"
 
 # Add assets to a folder
 pixverse saved add <asset_id...> --folder <folder_id> --type video
+pixverse saved add <asset_id...> --folder <folder_id> --type audio --source upload --json
 
 # Remove assets from a folder
 pixverse saved remove <asset_id...> --folder <folder_id> --type video
+pixverse saved remove <asset_id...> --folder <folder_id> --type audio --source upload --json
 
 # Delete a folder
 pixverse saved delete <folder_id>
 ```
+
+`saved items` reads both created and uploaded items by default when the
+type is omitted, `all` or `audio`. The `video` and `image` filters keep
+their `--source create` default, as does `asset list`. An explicit
+`--source create` or `--source upload` limits the results to that source.
+For both commands, `--source all` reads separate created and uploaded pages.
+`--limit` and `--page` apply to each source. Use `--all-pages` from page 1
+for an inventory. MiniApp projects support only created items.
+
+In JSON, `count` is the number returned, `total` is null when unknown, and
+`sources` reports each source's pages, count, continuation and any errors.
+`complete` requires a full scan from the first page. Treat a partial scan as
+inconclusive. Keep `id`, `type`, `source` and the platform together.
+
+Use `saved items --with-identity --json` to match a folder export to the
+signed-in account when importing it into a project. This reads the current
+profile and adds a stable fingerprint as `identity.account`, the current
+`identity.region` and the workspace ID as a string in `identity.workspace`.
+The export fails if the account cannot be verified or the session, region or
+workspace changes during the scan. Treat the fingerprint as private.
+
+`saved add` and `saved remove` verify membership before and after a change.
+If the session, region or workspace changes, the command stops and reports
+membership as `unverified`. Check the original folder before retrying.
+Generated videos and images default to `web`. Use `--platform app` for app
+media. Conflicting or missing platform evidence returns `unverified`.
+`added` and `removed` include observed changes only. Inspect `results` for
+`already_present`, `already_absent`, `skipped` or `unverified` rows. A missing
+receipt or an incomplete result calls for a new read before retrying.
 
 ### Templates
 
@@ -814,7 +906,13 @@ pixverse account info --json
 
 Moderation rejections (`7`/`17`) display `Not approved`. Queries preserve the
 original status and exit `0`; waits exit `5`, with `error_type: "content_rejected"`
-and the original `status_code` in JSON errors.
+and the original `status_code` in JSON errors. Existing rejected tasks report
+`task_created: true` and `recommended_action: "review_existing_task"`. A
+submission rejection without a confirmed task reports `task_created: null`
+and `recommended_action: "verify_submission"`. `review_target` is unknown
+unless a public response identifies the input. `credit_status: "unknown"`
+makes no billing or refund claim. `retry_generation_required: false` means
+recovery does not require another generation.
 
 ### Pipeline Example
 
@@ -867,7 +965,8 @@ pixverse asset download "$VID" --dest ./output/
 | `music models`               | List music providers, models, and capabilities                                      |
 | `task status`                | Check one ID or batch with space-separated IDs / `--ids id1,id2,...`                |
 | `task wait`                  | Wait for task completion                                                            |
-| `asset list`                 | List assets (`--source create\|upload`, `--type video\|image\|audio`, `--off-peak`) |
+| `asset list`                 | List created and uploaded media or created MiniApp projects                         |
+| `asset rename`               | Preview or apply single and batch display name changes                              |
 | `asset upload`               | Upload a local file or HTTPS URL to asset library                                   |
 | `asset info`                 | Get asset details                                                                   |
 | `asset download`             | Download a generated asset                                                          |

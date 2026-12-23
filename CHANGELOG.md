@@ -2,6 +2,26 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.4](https://github.com/PixVerseAI/cli/releases/tag/v1.5.4) — 2026-12-22
+
+### Features
+
+- Scan created and uploaded media with `asset list` and `saved items`. Use `--source all` for both sources and `--all-pages` to follow each source's remaining pages. JSON reports completion and errors for each source.
+- Preview individual or batch display name changes with `asset rename`. Use `--apply` to write the changes and inspect the result for each asset.
+- Use `saved items --with-identity --json` to include an account fingerprint, region and workspace ID when matching an export to a project.
+- Inspect repeated clips with `canvas graph get --view usage`. Edit Canvas compositions with images, video, overlapping audio tracks and independent track and clip volumes.
+
+### Default source changes
+
+- `saved items` now includes both created and uploaded media when the type is omitted, `all` or `audio`. Pass `--source create` for created items only. The `video` and `image` filters and `asset list` still default to created items.
+
+### Fixes
+
+- Verify `saved add` and `saved remove` against the same session and workspace before and after the write. Report uncertain membership as `unverified`.
+- Stop asset scans, renames and saved folder operations on HTTP 401 with exit code 3 and preserve the original error details. Keep large asset IDs exact.
+- Reject empty or partial downloads. Include a reusable path in completed task results when available and provide recovery guidance for unconfirmed submissions.
+- Check clip bounds and explicit composition duration across all tracks before applying a Canvas edit.
+
 ## [1.5.3](https://github.com/PixVerseAI/cli/releases/tag/v1.5.3) — 2026-12-21
 
 ### Features
