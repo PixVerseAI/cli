@@ -60,6 +60,8 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | Model | `--model` value | Supported create modes | Quality | Duration | Aspect Ratio |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | PixVerse V7 | `pixverse-v7` | `video` (default), `transition` (default), `reference` (default), `edit` (default) | `480p` `720p` `1080p` `1440p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
+| PixVerse V7 Flash | `pixverse-v7-flash` | `video`, `transition`, `reference` | `480p` `720p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
+| PixVerse V7 (Draft Mode) | `pixverse-v7-480draft` | `video`, `transition`, `reference` | `480p` | `3`–`60`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` `auto` |
 | PixVerse V6 | `v6` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | PixVerse C1 | `pixverse-c1` | `video`, `transition`, `reference` | `360p` `540p` `720p` `1080p` | `1`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | Seedance 2.6 | `seedance-2.6` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `4`–`30`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` `auto` |
@@ -92,9 +94,9 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | Veo 3.1 Standard | `veo-3.1-standard` | `video`, `transition` | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
 | Veo 3.1 Fast | `veo-3.1-fast` | `video`, `transition` | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
 
-> PixVerse V7 uses automatic framing for image-to-video. The CLI ignores `--off-peak` for V7.
+> PixVerse V7, V7 Flash and V7 Draft Mode use automatic framing for image-to-video. With `--image`, the prompt is optional for V7 and V7 Draft Mode. V7 Flash always requires a prompt for image-to-video. The CLI rejects requests to enable Relax mode for these models. It omits the `audio` field and ignores `--audio`, `--no-audio`, `--off-peak` and `--multi-shot`.
 >
-> With V7, `create reference` requires at least one image, video, or audio clip. Combine up to 30 images (under 400 MP total), 5 videos, and 5 audio clips. Each clip must be 3–30 seconds, with separate 30-second totals for video and audio. For audio-only input, `--prompt` is optional.
+> With these models, `create reference` requires at least one image, video, or audio clip. Combine up to 30 images (under 400 MP total), 5 videos, and 5 audio clips. Each clip must be 3–30 seconds, with separate 30-second totals for video and audio. For audio-only input, `--prompt` is optional.
 >
 > With exactly one reference video, duration and aspect ratio default to `auto`, even when you include images or audio. With a single image and no other media, only the aspect ratio defaults to `auto`.
 
@@ -344,7 +346,24 @@ pixverse create reference -m wan-3.0 --videos ./motion.mp4 --audios ./voice.mp3 
 pixverse create template --template-id 12345 --image ./photo.png
 ```
 
-Seedance 2.5 Draft produces a 480p sample using the independent
+**PixVerse V7 Draft Mode** creates a 480p sample with audio. Use
+`pixverse-v7-480draft` with `create video` (with or without `--image`),
+`create reference` or `create transition`. Ordinary V7 and V7 Flash outputs
+at 480p are ineligible for Draft conversion.
+
+```bash
+pixverse create video --model pixverse-v7-480draft --prompt "A bird takes flight" --json
+pixverse task status <draft_video_id> --json
+pixverse create draft-final --video-id <draft_video_id> --quality 720p --no-wait --json
+pixverse task wait <final_video_id> --json
+```
+
+After reviewing the V7 Draft, use `create draft-final` within 14 days of
+creation. Choose 720p or 1080p (default). The service inherits
+the other generation settings and ignores Relax mode for V7. V7 Drafts
+cannot be used with `create upscale`.
+
+**Seedance 2.5 Draft** produces a 480p sample using the independent
 `seedance-2.5-480draft` model. After reviewing the sample, create a Final from its video ID. The default is 1080p. For 4K, pass
 `--quality 2160p` as shown below.
 
@@ -355,16 +374,17 @@ pixverse create seedance-final --video-id <draft_video_id> --quality 2160p --no-
 pixverse task wait <final_video_id> --json
 ```
 
-Draft also supports `create reference` and `create transition`.
-Task JSON includes `video_draft` with stage, expiry, permission,
-and related video IDs. The legacy `seedance_draft` key carries the same data. The CLI submits the Draft ID directly. The Final creation
-service checks eligibility and expiry at submission and inherits the other generation parameters. Each accepted Final submission creates a new
-paid task; the CLI never automatically retries it. After a timeout, query the
-task instead of submitting again. Ordinary `seedance-2.5 --quality 480p` does not
-create a Draft.
+Seedance Draft also supports `create reference` and `create transition`.
+Ordinary `seedance-2.5 --quality 480p` does not create a Draft.
+Use `--relax-mode` or `--no-relax-mode` to set Relax mode for the Seedance
+Final. The Final does not inherit the Draft's Relax setting.
 
-Use `--relax-mode` or `--no-relax-mode` to set Relax mode for the Final.
-The Final does not inherit the Draft setting. The service checks eligibility.
+**Checking Drafts and Finals.** Task JSON includes `video_draft` with the
+stage and related video IDs. For a Draft, check `can_create_final` and
+`expires_at` before submitting. The legacy `seedance_draft` key carries
+the same data. The service checks eligibility and expiry at submission.
+Each accepted Final creates a new paid task. The CLI never retries it
+automatically. After a timeout, check the task before submitting again.
 
 Voice speed is model-specific:
 
@@ -948,6 +968,7 @@ pixverse asset download "$VID" --dest ./output/
 | `create transition`          | Create transitions between keyframes                                                |
 | `create voice`               | Generate speech audio from text (text-to-speech)                                    |
 | `create music`               | Generate music audio from a prompt                                                  |
+| `create draft-final`         | Create a paid Final from a PixVerse V7, Seedance or Kling Draft                    |
 | `create seedance-final`      | Create a 1080p or 4K Final from an eligible Seedance Draft                          |
 | `create upscale`             | Upscale video resolution                                                            |
 | `create reference`           | Create or edit a video with reference media                                         |

@@ -2,6 +2,13 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.5](https://github.com/PixVerseAI/cli/releases/tag/v1.5.5) — 2026-12-24
+
+### Features
+
+- Add PixVerse V7 Flash (`pixverse-v7-flash`) and V7 Draft Mode (`pixverse-v7-480draft`) to `create video`, `create transition`, and `create reference`. Flash supports 480p and 720p. Draft Mode creates a 480p sample.
+- Use `create draft-final` to turn an eligible V7 Draft into a paid 720p or 1080p Final. The default is 1080p. Check `video_draft` in task results for the stage, expiry, and related video IDs.
+
 ## [1.5.4](https://github.com/PixVerseAI/cli/releases/tag/v1.5.4) — 2026-12-22
 
 ### Features
