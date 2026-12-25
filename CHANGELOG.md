@@ -2,6 +2,17 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.6](https://github.com/PixVerseAI/cli/releases/tag/v1.5.6) — 2026-12-25
+
+### Removed Models
+
+- Remove Veo 3.1 (Lite, Standard, Fast), Kling O3 (Standard, Pro, 4K), and Kling 3.0 (Standard, Pro, 4K) video models.
+- Remove ElevenLabs Music V1 (`music-v1`).
+
+### Documentation
+
+- Update the model tables and PixVerse V7 examples. Add setup guidance for PixVerse Skills and the PixVerse Agent Plugin.
+
 ## [1.5.5](https://github.com/PixVerseAI/cli/releases/tag/v1.5.5) — 2026-12-24
 
 ### Features

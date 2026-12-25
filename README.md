@@ -1,61 +1,57 @@
 # PixVerse CLI
 
-The official command-line interface (CLI) for [PixVerse](https://pixverse.ai) — create AI-powered videos, images, and audio directly from your terminal.
+Create videos, images, speech, and music from your terminal with the official
+[PixVerse](https://app.pixverse.ai) CLI. Run commands interactively or use
+`--json` to automate generation, track tasks, and download results.
 
-## What is PixVerse?
-
-PixVerse is an AI-powered creative platform that generates high-quality videos, images, and audio from text prompts or reference images. It supports a wide range of creative workflows including text-to-video, image-to-video, text-to-image, video transitions, text-to-speech (voice synthesis), music generation, templates/effects, and more.
-
-## What is PixVerse CLI?
-
-PixVerse CLI is essentially **a UI-free version of the PixVerse website**. All features and capabilities are aligned with the web experience — if you can do it on [pixverse.ai](https://pixverse.ai), you can do it from the command line with the same models, parameters, and quality.
-
-It is designed for:
-
-- **AI agents** — structured JSON output, deterministic exit codes, and pipeable commands support autonomous workflows (e.g. Claude Code, Cursor, Codex, LangChain, custom agents).
-- **Developers & power users** — scriptable video/image/audio generation without leaving the terminal.
-- **Automation** — integrate AI content generation into CI/CD pipelines, batch processing scripts, or content production workflows.
-
-## Subscription Required
-
-PixVerse CLI uses the same credit system as the website — generating videos, images, and audio consumes credits from your PixVerse account balance with the same pricing. To prevent abuse, **PixVerse CLI is currently available to subscribed users only**. For details on subscription plans and member benefits, see the [PixVerse Subscribe](https://app.pixverse.ai/subscribe) page.
+[Installation](#installation) · [Skills and Plugin](#skills-and-plugin) · [Supported models](#supported-models) · [Usage](#usage) · [Command reference](#command-reference)
 
 ## Installation
 
+Use Node.js 22.12 or later. Install the CLI and check the installed version.
+
 ```bash
 npm install -g pixverse
+pixverse --version
 ```
 
-Or run without installing:
-
-```bash
-npx pixverse
-```
-
-**Requirements:** Node.js >= 22.12
+To try the CLI without a global install, run `npx pixverse --help`.
 
 ## Authentication
 
-PixVerse CLI uses OAuth device flow — no need to manually copy tokens:
+To generate media, sign in with a subscribed [PixVerse account](https://app.pixverse.ai).
+Generation uses your account credits. See [plans and benefits](https://app.pixverse.ai/subscribe).
 
 ```bash
 pixverse auth login
+pixverse auth status
 ```
 
-This opens a browser where you confirm the authorization. You can also copy the URL and authorize from **any browser on any device** — useful for SSH or headless environments. The CLI receives a token automatically and stores it locally.
+Run `pixverse auth login` and approve the request in your browser. Over SSH,
+open the URL printed by the CLI on another device. The CLI stores the token locally.
+`pixverse auth status` shows your account and credits. Run `pixverse auth logout`
+to remove the stored token.
 
-- Token is valid for 30 days
-- CLI sessions are independent from your web/app sessions
-- Run `pixverse auth status` to check your login state and credits
-- Run `pixverse auth logout` to remove the stored token
+## Skills and Plugin
 
-> You need a PixVerse account to use the CLI. Sign up at [pixverse.ai](https://pixverse.ai) if you don't have one.
+- Use **[PixVerse Skills](https://github.com/PixVerseAI/skills)** to teach an agent with terminal access how to choose CLI commands, check model limits, and combine steps into a workflow.
+- Use the **[PixVerse Agent Plugin](https://github.com/PixVerseAI/agent-plugin)** to create and edit media in a supported assistant. Choose your assistant in the [PixVerse Agent Hub](https://app.pixverse.ai/plugin) for setup instructions.
+
+To install the CLI skill in a compatible agent, run this command in your project.
+
+```bash
+npx skills add https://github.com/PixVerseAI/skills --skill pixverse-ai-image-and-video-generator
+```
+
+For local CLI workflows, check `pixverse auth status` in the terminal your agent
+uses. A remote MCP connection has its own authorization.
 
 ## Supported Models
 
 ### Video Models (`--model <value>`)
 
-Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
+PixVerse V7 (`pixverse-v7`) is the default for `create video`, `create transition`,
+`create reference`, and `create edit`.
 
 | Model | `--model` value | Supported create modes | Quality | Duration | Aspect Ratio |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -73,26 +69,17 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 | Seedance 2.0 Fast | `seedance-2.0-fast` | `video`, `transition`, `reference`, `edit` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | `video`, `transition`, `reference`, `edit` | `480p` `720p` | `4`–`15`s | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
 | Muse Video 2 | `muse-video-2` | `video`, `reference`, `edit` | `720p` | `4`–`30`s | `16:9` `9:16` `1:1` `4:3` `3:4` `21:9` `auto` |
-| MiniMax H3 | `minimax-h3` | `video`, `transition`, `reference` | `768p` `1440p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
-| MiniMax H3 Max | `minimax-h3-max` | `video`, `transition`, `reference` | `480p` `768p` `1080p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
-| FLUX 3 | `flux-3.0` | `video` | `720p` `1080p` | `5`–`20`s | `auto` `21:9` `2:1` `16:9` `4:3` `1:1` `3:4` `9:16` |
-| Wan 3.0 | `wan-3.0` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`30`s | `auto` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | HappyWan | `happywan` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`45`s | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
-| Google Gemini Omni | `gemini-omni-flash` | `video`, `reference` | `720p` | `3`–`10`s | `16:9` `9:16` |
+| Wan 3.0 | `wan-3.0` | `video`, `transition`, `reference` | `480p` `720p` `1080p` | `2`–`30`s | `auto` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | Kling 4.5 Preview | `kling-4.5-preview` | `video`, `transition` | `480p` `1080p` | `3`–`45`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` |
 | Kling 4.5 Preview Draft | `kling-4.5-preview-480draft` | `video`, `transition` | `480p` `1080p` | `3`–`45`s | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` |
 | Kling 4.0 | `kling-4.0` | `video`, `transition`, `reference` | `720p` `1080p` `2160p` | `3`–`30`s | `16:9` `9:16` `3:4` `4:3` `1:1` `21:9` |
-| Kling O3 Pro | `kling-o3-pro` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling O3 Standard | `kling-o3-standard` | `video`, `transition`, `reference` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling O3 4K | `kling-o3-4k` | `video` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling 3.0 Pro | `kling-3.0-pro` | `video`, `transition` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling 3.0 Standard | `kling-3.0-standard` | `video`, `transition` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
-| Kling 3.0 4K | `kling-3.0-4k` | `video` | Selected by model ID | `3`–`15`s | `16:9` `9:16` `1:1` |
+| MiniMax H3 | `minimax-h3` | `video`, `transition`, `reference` | `768p` `1440p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| MiniMax H3 Max | `minimax-h3-max` | `video`, `transition`, `reference` | `480p` `768p` `1080p` | `5`–`15`s | `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` `auto` |
+| Google Gemini Omni | `gemini-omni-flash` | `video`, `reference` | `720p` | `3`–`10`s | `16:9` `9:16` |
+| FLUX 3 | `flux-3.0` | `video` | `720p` `1080p` | `5`–`20`s | `auto` `21:9` `2:1` `16:9` `4:3` `1:1` `3:4` `9:16` |
 | Grok Imagine 1.5 | `grok-imagine-1.5` | `video` | `480p` `720p` `1080p` | `1`–`15`s | Derived from source image |
 | Grok Imagine | `grok-imagine` | `video`, `reference` | `480p` `720p` | `1`–`15`s | `16:9` `4:3` `1:1` `9:16` `3:4` `3:2` `2:3` |
-| Veo 3.1 Lite | `veo-3.1-lite` | `video`, `transition` | `720p` `1080p` | `4` `6` `8`s | `16:9` `9:16` |
-| Veo 3.1 Standard | `veo-3.1-standard` | `video`, `transition` | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
-| Veo 3.1 Fast | `veo-3.1-fast` | `video`, `transition` | `720p` `1080p` `2160p` | `4` `6` `8`s | `16:9` `9:16` |
 
 > PixVerse V7, V7 Flash and V7 Draft Mode use automatic framing for image-to-video. With `--image`, the prompt is optional for V7 and V7 Draft Mode. V7 Flash always requires a prompt for image-to-video. The CLI rejects requests to enable Relax mode for these models. It omits the `audio` field and ignores `--audio`, `--no-audio`, `--off-peak` and `--multi-shot`.
 >
@@ -100,7 +87,7 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 >
 > With exactly one reference video, duration and aspect ratio default to `auto`, even when you include images or audio. With a single image and no other media, only the aspect ratio defaults to `auto`.
 
-> For `create edit`, the source video determines duration and framing. V7 accepts a 3–30 second source and defaults to 480p. Seedance defaults to 720p and requires a source of at least 4 seconds. The source and additional videos together can run up to 30 seconds for Seedance 2.5 or 15 seconds for Seedance 2.0.
+> For `create edit`, the source video determines duration and framing. V7 accepts a 3–30 second source and defaults to 480p. Seedance defaults to 720p and requires a source of at least 4 seconds. Only Seedance accepts additional videos via `--videos`. The source is `@video1`, and additional videos start at `@video2`. The source and additional videos together can run up to 30 seconds for Seedance 2.5 or 15 seconds for Seedance 2.0.
 
 > Seedance 2.5 models use fixed ratios for text-to-video and match the source image for image-to-video and transitions. Reference mode uses fixed ratios without a video. With a video, duration defaults to `auto` and locks framing to `auto`. A fixed duration of 4–30 seconds allows fixed ratios on all three models and automatic framing on Standard and Draft. Audio needs an image or video, including on Flash. Use `--task-type` to select `auto` (default), `reference`, `edit`, or `extend`.
 
@@ -114,16 +101,13 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 
 > Wan 3.0 defaults to `720p`, 5 seconds, and `auto`. Reference accepts up to 10 images, 5 videos, and 5 audios (20 total), including audio-only input. Video and audio reference durations are each limited to 15 seconds in aggregate. With a video reference, duration defaults to `auto`; fixed output duration is limited by `30 - reference video duration`.
 
-> Kling O3 and 3.0 tiers set the resolution automatically. Standard uses `720p`, Pro uses `1080p`, and 4K uses `2160p`. Both 4K models support `create video` only.
-
-> Veo 3.1 Standard and Fast require an 8-second duration at `1080p`. Gemini Omni Flash defaults to 8 seconds without a reference video.
+> Gemini Omni Flash defaults to 8 seconds without a reference video.
 
 > Reference video editing
 >
 > - V6 accepts up to 10 images and 2 videos. The 15-second video limit applies to the sum, rounded up once. Video input sets output duration to `auto`.
 > - Seedance 2.5 accepts videos of 4–30 seconds each, up to 30 seconds in total. Audio has a separate 30-second total. Flash audio clips must be 2–30 seconds each.
 > - Gemini Omni Flash accepts up to 5 images and 1 video of up to 10 seconds. A video sets output duration to `auto`.
-> - Kling O3 Standard and Pro accept up to 7 images alone or 4 images with 1 video of up to 15 seconds.
 > - Grok Imagine accepts either 1–7 images with a 1–10 second output or 1 MP4 video of up to 8.7 seconds with automatic duration and framing.
 
 > Use Grok Imagine 1.5 with `create video --image <input>`. It supports `480p`, `720p`, and `1080p`, and derives its aspect ratio from the input image.
@@ -132,33 +116,36 @@ Supported modes are `pixverse create` subcommands. Defaults are mode-specific.
 
 ### Image Models (`--model <value>`)
 
+Nano Banana 3 (`gemini-nano-banana-3`) is the default for `create image`.
+
 Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` → `1.5k`, `2K` → `1440p`, `4K` → `2160p`, and `8K` → `4320p`. The selected model must support the corresponding quality.
 
 | Model | `--model` value | Quality | Aspect Ratio | Max references | Background (`--background`) | Output format (`--output-format`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Seedream 5.5 _(default)_ | `seedream-5.5` | `1080p` `1.5k` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 | `auto` `transparent` `opaque` | — |
-| GPT Image 2.5 Flare | `gpt-image-2.5-flare` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
-| GPT Image 2.5 Sunburst | `gpt-image-2.5-sunburst` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
-| GPT Image 2.6 Flare | `gpt-image-2.6-flare` | `1080p` `1440p` `2160p`<br>output format `gif`: `384x384` `512x512` `720x720` `960x960` `512x288` `768x432` `1024x576` `288x512` `432x768` `576x1024` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9`<br>output format `gif`: GIF frame size determines the aspect ratio. | 16<br>output format `svg`: 0 | `auto` `transparent` `opaque`<br>output format `gif`: Valid background values are accepted and omitted from GIF requests.<br>output format `jpeg`: `auto` `opaque` | `png` `jpeg` `webp` `gif` `svg` |
-| GPT Image 2.6 Sunburst | `gpt-image-2.6-sunburst` | `1080p` `1440p` `2160p`<br>output format `gif`: `384x384` `512x512` `720x720` `960x960` `512x288` `768x432` `1024x576` `288x512` `432x768` `576x1024` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9`<br>output format `gif`: GIF frame size determines the aspect ratio. | 16<br>output format `svg`: 0 | `auto` `transparent` `opaque`<br>output format `gif`: Valid background values are accepted and omitted from GIF requests.<br>output format `jpeg`: `auto` `opaque` | `png` `jpeg` `webp` `gif` `svg` |
-| GPT Image 2 | `gpt-image-2.0` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 9 | — | — |
-| Nano Banana 3 | `gemini-nano-banana-3` | `1080p` `1440p` `2160p` `4320p` | `auto` `1:1` `3:2` `2:3` `3:4` `4:3` `4:5` `5:4` `9:16` `16:9` `21:9` `1:4` `4:1` `1:8` `8:1` | 14 | `auto` `transparent` `opaque` | — |
+| Nano Banana 3 _(default)_ | `gemini-nano-banana-3` | `1080p` `1440p` `2160p` `4320p` | `auto` `1:1` `3:2` `2:3` `3:4` `4:3` `4:5` `5:4` `9:16` `16:9` `21:9` `1:4` `4:1` `1:8` `8:1` | 14 | `auto` `transparent` `opaque` | — |
 | Nano Banana 2.1 | `gemini-nano-banana-2.1` | `1080p` `1440p` `2160p` | `auto` `1:1` `3:2` `2:3` `3:4` `4:3` `4:5` `5:4` `9:16` `16:9` `21:9` `1:4` `4:1` `1:8` `8:1` | 14 | — | — |
+| Nano Banana Pro | `gemini-3.0` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 9 | — | — |
 | Nano Banana 2 | `gemini-3.1-flash` | `512p` `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 9 | — | — |
 | Nano Banana 2 Lite | `gemini-3.1-flash-lite` | `1080p` | `auto` `1:1` `3:2` `2:3` `3:4` `4:3` `4:5` `5:4` `9:16` `16:9` `21:9` | 14 | — | — |
-| Qwen-image | `qwen-image` | `720p` `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 3 | — | — |
-| MiniMax H3 Image | `minimax-h3-image` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 16 | — | `png` `jpeg` `webp` |
-| Nano Banana Pro | `gemini-3.0` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 9 | — | — |
 | Nano Banana | `gemini-2.5-flash` | `1080p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 3 | — | — |
+| GPT Image 2.6 Sunburst | `gpt-image-2.6-sunburst` | `1080p` `1440p` `2160p`<br>output format `gif`: `384x384` `512x512` `720x720` `960x960` `512x288` `768x432` `1024x576` `288x512` `432x768` `576x1024` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9`<br>output format `gif`: GIF frame size determines the aspect ratio. | 16<br>output format `svg`: 0 | `auto` `transparent` `opaque`<br>output format `gif`: Valid background values are accepted and omitted from GIF requests.<br>output format `jpeg`: `auto` `opaque` | `png` `jpeg` `webp` `gif` `svg` |
+| GPT Image 2.6 Flare | `gpt-image-2.6-flare` | `1080p` `1440p` `2160p`<br>output format `gif`: `384x384` `512x512` `720x720` `960x960` `512x288` `768x432` `1024x576` `288x512` `432x768` `576x1024` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9`<br>output format `gif`: GIF frame size determines the aspect ratio. | 16<br>output format `svg`: 0 | `auto` `transparent` `opaque`<br>output format `gif`: Valid background values are accepted and omitted from GIF requests.<br>output format `jpeg`: `auto` `opaque` | `png` `jpeg` `webp` `gif` `svg` |
+| GPT Image 2.5 Sunburst | `gpt-image-2.5-sunburst` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
+| GPT Image 2.5 Flare | `gpt-image-2.5-flare` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 | `auto` `transparent` `opaque` | — |
+| GPT Image 2 | `gpt-image-2.0` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 9 | — | — |
+| Seedream 5.5 | `seedream-5.5` | `1080p` `1.5k` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 | `auto` `transparent` `opaque` | — |
 | Seedream 5.0 Pro | `seedream-5.0-pro` | `1080p` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 | — | — |
 | Seedream 4.0 | `seedream-4.0` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 6 | — | — |
-| Krea 3 | `krea-3` | `1080p` `1440p` `2160p` | `1:1` `4:5` `3:4` `2:3` `9:16` `5:4` `4:3` `3:2` `16:9` `21:9`<br>has reference image `true`: `1:1` `4:5` `3:4` `2:3` `9:16` `5:4` `4:3` `3:2` `16:9` `21:9` `auto` | 8 | — | — |
-| Krea 2 | `krea-2` | `1080p` | `1:1` `4:3` `3:2` `16:9` `2.35:1` `4:5` `3:4` `2:3` `9:16` | 1 | — | — |
+| Muse Image 2 | `muse-image-2` | `1440p` | `1:1` `5:4` `4:3` `3:2` `16:9` `2:1` `21:9` `4:5` `3:4` `2:3` `9:16` `1:2`<br>has reference image `true`: `1:1` `5:4` `4:3` `3:2` `16:9` `2:1` `21:9` `4:5` `3:4` `2:3` `9:16` `1:2` `auto` | 10 | — | — |
 | Kling Image 4.0 | `kling-image-4.0` | `1440p` `2160p` `4320p`<br>Long images `1080p` `1440p` | `auto` `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9`<br>Long images Automatic | 10<br>Webpage 2<br>E-commerce 3 | — | — |
 | Kling Image O3 | `kling-image-o3` | `1080p` `1440p` `2160p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 10 | — | — |
 | Kling Image V3 | `kling-image-v3` | `1080p` `1440p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 1 | — | — |
+| MiniMax H3 Image | `minimax-h3-image` | `1080p` `1440p` `2160p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 16 | — | `png` `jpeg` `webp` |
+| Qwen-image | `qwen-image` | `720p` `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 3 | — | — |
 | Midjourney V8.2 | `midjourney-v8.2` | `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `4:5` `5:4` `21:9` | 4 | — | — |
 | Niji V7 | `midjourney-niji-v7` | `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `4:5` `5:4` `21:9` | 4 | — | — |
+| Krea 3 | `krea-3` | `1080p` `1440p` `2160p` | `1:1` `4:5` `3:4` `2:3` `9:16` `5:4` `4:3` `3:2` `16:9` `21:9`<br>has reference image `true`: `1:1` `4:5` `3:4` `2:3` `9:16` `5:4` `4:3` `3:2` `16:9` `21:9` `auto` | 8 | — | — |
+| Krea 2 | `krea-2` | `1080p` | `1:1` `4:3` `3:2` `16:9` `2.35:1` `4:5` `3:4` `2:3` `9:16` | 1 | — | — |
 
 ### Voice / TTS Models (`create voice --model <value>`)
 
@@ -169,8 +156,8 @@ Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` 
 | MiniMax Speech 2.8 Turbo | `speech-2.8-turbo` | MiniMax | `0.5`–`2` |
 | Eleven v4 | `eleven-v4` | ElevenLabs | — |
 | Eleven v4 Turbo | `eleven-v4-turbo` | ElevenLabs | — |
-| Eleven Multilingual v2 | `eleven-multilingual-v2` | ElevenLabs | `0.7`–`1.2` |
 | Eleven v3 | `eleven-v3` | ElevenLabs | `0.7`–`1.2` |
+| Eleven Multilingual v2 | `eleven-multilingual-v2` | ElevenLabs | `0.7`–`1.2` |
 | Eleven Turbo v2.5 | `eleven-turbo-v2.5` | ElevenLabs | `0.7`–`1.2` |
 
 > Browse available preset voices with `pixverse voice presets --model <id>` and the full live model catalog with `pixverse voice models`.
@@ -182,7 +169,6 @@ Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` 
 | MiniMax Music 3.0 | `music-3.0` | MiniMax | lyrics, auto lyrics, instrumental |
 | MiniMax Music 2.6 _(default)_ | `music-2.6` | MiniMax | lyrics, auto lyrics, instrumental |
 | ElevenLabs Music V2 | `music-v2` | ElevenLabs | auto lyrics, instrumental |
-| ElevenLabs Music | `music-v1` | ElevenLabs | auto lyrics, instrumental |
 | Google Lyria 3 Pro | `lyria-3-pro-preview` | Google | auto lyrics, instrumental, image references |
 
 > All music models use automatic duration. Browse the live music model catalog with `pixverse music models`.
@@ -196,11 +182,11 @@ Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` 
 For guided video or image creation, run:
 
 ```bash
-pixverse create video
+pixverse create video --model pixverse-v7
 pixverse create image
 ```
 
-The wizard guides you through prompt, model, quality, aspect ratio, and other options step by step.
+The wizard asks for a prompt, quality, aspect ratio, and other options. Omit `--model` to choose the model interactively.
 
 The CLI resizes and compresses JPEG, PNG, and WebP images as needed before upload. The default limits are `4096x4096` and 20 MB per image. V6 uses `1920x1920` and 5 MB per image.
 
@@ -211,10 +197,10 @@ default to a 60-second timeout; `--timeout` controls generation polling separate
 ### Text to Video
 
 ```bash
-pixverse create video --prompt "A cat walking on Mars" --model v6 --quality 720p --aspect-ratio 16:9
+pixverse create video --model pixverse-v7 --prompt "A cat walking on Mars" --quality 720p --aspect-ratio 16:9
 
-# Seedance 2.5 supports integer durations from 4 through 30 seconds
-pixverse create video --prompt "A slow aerial orbit around an alpine lake" --model seedance-2.5 --quality 720p --duration 12 --aspect-ratio 21:9
+# A 12-second widescreen shot
+pixverse create video --model pixverse-v7 --prompt "A slow aerial orbit around an alpine lake" --quality 1080p --duration 12 --aspect-ratio 21:9
 ```
 
 ### Text inputs: literal, a file, or stdin
@@ -225,10 +211,10 @@ Text-input flags — `--prompt` on commands that accept a prompt, `--text` (`cre
 
 - a **literal** string: `--prompt "A neon city skyline"`
 - a **local file path**: `--prompt ./scene.txt` (the file's contents are used)
-- `-` to read from **stdin**: `... | pixverse create video --prompt -`
+- `-` to read from **stdin**: `... | pixverse create video --model pixverse-v7 --prompt -`
 
 ```bash
-pixverse create video --prompt ./scene.txt
+pixverse create video --model pixverse-v7 --prompt ./scene.txt
 cat scene.txt | pixverse create image --prompt - --json
 echo "Hello from the command line" | pixverse create voice --text -
 pixverse create music --prompt "Bright synth-pop" --lyrics ./lyrics.txt
@@ -239,10 +225,11 @@ pixverse create music --prompt "Bright synth-pop" --lyrics ./lyrics.txt
 ### Image to Video
 
 ```bash
-pixverse create video --prompt "Slow zoom in" --image ./photo.png
+# V7 uses the source image's aspect ratio. The prompt is optional.
+pixverse create video --model pixverse-v7 --image ./photo.png
 
-# Seedance 2.5 matches the source image aspect ratio
-pixverse create video --prompt "The subject turns toward the camera" --image ./portrait.png --model seedance-2.5
+# Describe the motion you want
+pixverse create video --model pixverse-v7 --image ./portrait.png --prompt "The subject turns toward the camera"
 ```
 
 ### Text to Image
@@ -250,8 +237,8 @@ pixverse create video --prompt "The subject turns toward the camera" --image ./p
 ```bash
 pixverse create image --prompt "Cyberpunk cityscape at night" --aspect-ratio 16:9
 
-# Nano Banana 2.1 detail level: minimal | medium (default) | high
-pixverse create image --model gemini-nano-banana-2.1 --detail-level high --prompt "A studio portrait"
+# Nano Banana 3 supports minimal, medium (default), and high detail
+pixverse create image --model gemini-nano-banana-3 --detail-level high --prompt "A studio portrait"
 ```
 
 ### Image to Image
@@ -273,10 +260,7 @@ pixverse create image -m kling-image-4.0 --image-layout ecommerce_medium --image
 
 ```bash
 # Pass the first and last frames in order
-pixverse create transition --images ./first.png ./last.png
-
-# Seedance 2.0 and 2.5, MiniMax H3 and H3 Max, Wan 3.0, HappyWan and Kling 4.0 require a prompt
-pixverse create transition -m seedance-2.5 --images ./first.png ./last.png --prompt "A seamless transformation"
+pixverse create transition --model pixverse-v7 --images ./first.png ./last.png --prompt "The camera glides through the doorway into the garden"
 
 # Quote standalone sound by prompt length. Remove --quote-only to generate audio.
 pixverse create voice --model seed-audio-1-5 --text 'A calm voice says “Hello world” over gentle rain.' --quote-only
@@ -301,46 +285,26 @@ pixverse music models
 # Upscale video resolution
 pixverse create upscale --video <video_id> --quality 2160p
 
-# Edit a video with a prompt
-pixverse create edit --video ./clip.mp4 --prompt "Turn the afternoon light into a sunset"
+# Edit a 3–30 second source clip
+pixverse create edit --model pixverse-v7 --video ./clip.mp4 --prompt "Turn the afternoon light into a sunset"
 
-# @video1 is the source. Additional Seedance video references start at @video2.
-pixverse create edit -m seedance-2.5 --video ./clip.mp4 --videos ./style.mp4 --prompt "Match the colors of @video1 to @video2"
+# Use a still image as the color reference
+pixverse create edit --model pixverse-v7 --video ./clip.mp4 --images ./style.png --prompt "Match the colors of @video1 to @image1"
 
-# Generate video from image references (V6 accepts up to 10 images)
-pixverse create reference -m v6 --images ./char1.png ./char2.png --prompt "Two friends walking in a park"
+# Use two character references
+pixverse create reference --model pixverse-v7 --images ./char1.png ./char2.png --prompt "@image1 and @image2 walk through a park together"
 
-# Edit video with V6 reference media (up to 2 videos, rounded total ≤ 15s)
-pixverse create reference -m v6 --videos ./shot1.mp4 ./shot2.mov --duration auto --prompt "Turn the scene into a rainy night"
+# One reference video lets V7 match its duration and framing
+pixverse create reference --model pixverse-v7 --videos ./source.mp4 --duration auto --aspect-ratio auto --prompt "Turn the scene into a rainy night"
 
-# Gemini Omni defaults to automatic duration with its single source video (up to 10s)
-pixverse create reference -m gemini-omni-flash --images ./style.png --videos ./source.mp4 --prompt "Keep @video1's motion and apply @image1's style"
+# With multiple videos, choose a fixed output duration
+pixverse create reference --model pixverse-v7 --videos ./shot1.mp4 ./shot2.mov --duration 10 --prompt "Start with the wide shot in @video1 and cut to the close-up in @video2"
 
-# Kling O3 Pro accepts up to 4 images when a video is present (video ≤ 15s)
-pixverse create reference -m kling-o3-pro --images ./character.png --videos ./motion.mov --prompt "Use @image1 as the subject in @video1"
+# Combine an image, motion, and audio
+pixverse create reference --model pixverse-v7 --images ./char.png --videos ./motion.mp4 --audios ./voice.mp3 --prompt "Make @image1 follow the gestures in @video1 and speak the line in @audio1"
 
-# Grok Imagine accepts images or one MP4 video, but not both (video ≤ 8.7s)
-pixverse create reference -m grok-imagine --videos ./source.mp4 --prompt "Replace the background with a desert"
-
-# Seedance 2.5 reference — up to 50 total inputs: 30 images, 10 videos, and 10 audios;
-# video and audio totals are each limited to 30s, audio needs an image or video,
-# and --task-type defaults to auto (or explicitly accepts reference, edit, or extend)
-pixverse create reference -m seedance-2.5 --images ./char.png --videos ./motion.mp4 --audios ./voice.mp3 --duration auto --aspect-ratio auto --prompt "@image1 follows @video1 and @audio1"
-
-# Seedance 2.0 reference — mix images and videos (max 3 videos, total ≤ 15s)
-pixverse create reference -m seedance-2.0-standard --images ./char.png --videos ./motion.mp4 --prompt "@image1 follows the motion in @video1"
-
-# Seedance 2.0 reference — add audio references (max 3, each 2–15s, total ≤ 15s; needs a visual reference)
-pixverse create reference -m seedance-2.0-standard --images ./char.png --audios ./voice.mp3 --prompt "@image1 speaks the line in @audio1"
-
-# MiniMax H3 reference — mix up to 9 images, 3 videos, and 3 audios
-pixverse create reference -m minimax-h3 --images ./char.png --videos ./motion.mp4 --audios ./voice.mp3 --prompt "@image1 follows @video1 and @audio1"
-
-# MiniMax H3 Max reference — the same per-type limits, with 12 inputs maximum in total
-pixverse create reference -m minimax-h3-max --images ./char.png --videos ./motion.mp4 --audios ./voice.mp3 --prompt "@image1 follows @video1 and @audio1"
-
-# Wan 3.0 reference — mixed inputs or audio-only, with automatic output duration when video is present
-pixverse create reference -m wan-3.0 --videos ./motion.mp4 --audios ./voice.mp3 --duration auto --prompt "Follow @video1 and @audio1"
+# Audio-only input also works without a prompt
+pixverse create reference --model pixverse-v7 --audios ./voice.mp3
 
 # Create from a template/effect
 pixverse create template --template-id 12345 --image ./photo.png
@@ -354,12 +318,12 @@ at 480p are ineligible for Draft conversion.
 ```bash
 pixverse create video --model pixverse-v7-480draft --prompt "A bird takes flight" --json
 pixverse task status <draft_video_id> --json
-pixverse create draft-final --video-id <draft_video_id> --quality 720p --no-wait --json
+pixverse create draft-final --video-id <draft_video_id> --quality 1440p --no-wait --json
 pixverse task wait <final_video_id> --json
 ```
 
 After reviewing the V7 Draft, use `create draft-final` within 14 days of
-creation. Choose 720p or 1080p (default). The service inherits
+creation. Choose 720p, 1080p (default) or 1440p (2K). The service inherits
 the other generation settings and ignores Relax mode for V7. V7 Drafts
 cannot be used with `create upscale`.
 
@@ -395,8 +359,8 @@ Voice speed is model-specific:
 | `speech-2.8-turbo` | `1` | `0.5`–`2` | `--speed` |
 | `eleven-v4` | — | Not supported | — |
 | `eleven-v4-turbo` | — | Not supported | — |
-| `eleven-multilingual-v2` | `1` | `0.7`–`1.2` | `--speed` |
 | `eleven-v3` | `1` | `0.7`–`1.2` | `--speed` |
+| `eleven-multilingual-v2` | `1` | `0.7`–`1.2` | `--speed` |
 | `eleven-turbo-v2.5` | `1` | `0.7`–`1.2` | `--speed` |
 
 ### Common Creation Flags
@@ -707,7 +671,7 @@ pixverse asset rename --batch names.json --apply --json
 # Upload a local file or URL to asset library
 pixverse asset upload ./photo.png
 pixverse asset upload ./voice-over.mp3
-pixverse asset upload https://example.com/image.jpg
+pixverse asset upload "$IMAGE_URL"  # Set IMAGE_URL to an HTTPS image URL
 
 # Get asset details (type auto-detected: video → image → audio)
 pixverse asset info <id>
@@ -909,19 +873,18 @@ pixverse config list
 pixverse config path
 
 # Set per-mode creation defaults (model, quality, duration, etc.)
-pixverse config defaults set video model v6
+pixverse config defaults set video model pixverse-v7
 pixverse config defaults set video quality 1080p
 pixverse config defaults show
 ```
 
 ## JSON Output for Scripts & Agents
 
-Use `--json` (or `-p`) for structured command results in automated workflows:
+Use `--json` or `-p` to write structured results to stdout. Errors go to stderr.
 
 ```bash
-pixverse create video --prompt "A sunset over the ocean" --json
-pixverse task wait <id> --json
 pixverse account info --json
+pixverse asset list --type video -p
 ```
 
 Moderation rejections (`7`/`17`) display `Not approved`. Queries preserve the
@@ -936,9 +899,13 @@ recovery does not require another generation.
 
 ### Pipeline Example
 
+By default, `create video` waits for completion. This Bash example uses
+`--no-wait` to get the task ID immediately, then waits before downloading.
+It requires `jq`.
+
 ```bash
-# Create a video → wait for completion → download
-VID=$(pixverse create video --prompt "A cat on the moon" --json | jq -r '.video_id')
+set -euo pipefail
+VID=$(pixverse create video --model pixverse-v7 --prompt "A cat on the moon" --count 1 --no-wait --json | jq -er '.video_id')
 pixverse task wait "$VID" --json
 pixverse asset download "$VID" --dest ./output/
 ```
@@ -956,13 +923,17 @@ pixverse asset download "$VID" --dest ./output/
 | `6`  | Validation error                                       |
 | `7`  | Concurrent generation limit; wait for a slot and retry |
 
-## All Commands
+## Command Reference
+
+Run `pixverse --help` to list command groups. Append `--help` to a command
+such as `pixverse create video` to see its options.
 
 | Command                      | Description                                                                         |
 | :--------------------------- | :---------------------------------------------------------------------------------- |
 | `auth login`                 | Login via browser (OAuth device flow)                                               |
 | `auth status`                | Check authentication status                                                         |
 | `auth logout`                | Remove stored token                                                                 |
+| `auth pair`                  | Manage a local CLI session paired through an authorized MCP account                 |
 | `create video`               | Text-to-video or image-to-video                                                     |
 | `create image`               | Text-to-image or image-to-image                                                     |
 | `create transition`          | Create transitions between keyframes                                                |
@@ -984,6 +955,10 @@ pixverse asset download "$VID" --dest ./output/
 | `voice models`               | List voice/TTS providers, models, and supported languages                           |
 | `voice presets`              | List preset voices (filterable by model / language / provider)                      |
 | `music models`               | List music providers, models, and capabilities                                      |
+| `miniapps list`              | List available MiniApps                                                             |
+| `miniapps info`              | Show a MiniApp and its input schema                                                 |
+| `miniapps quote`             | Validate inputs and estimate the credit cost without generating                     |
+| `miniapps create`            | Create a MiniApp project and return its project ID                                  |
 | `task status`                | Check one ID or batch with space-separated IDs / `--ids id1,id2,...`                |
 | `task wait`                  | Wait for task completion                                                            |
 | `asset list`                 | List created and uploaded media or created MiniApp projects                         |
@@ -1045,31 +1020,28 @@ pixverse asset download "$VID" --dest ./output/
 | :-------------------- | :-------------------------------------------------------- |
 | `--json`              | Output as JSON                                            |
 | `-p`                  | Print mode (alias for `--json`)                           |
+| `--trace-id <id>`     | Attach a UUIDv4 trace ID to API requests for this command |
 | `--workspace-id <id>` | Override active workspace for this command (0 = personal) |
 | `--region <region>`   | Select the service region (`global` or `cn`)              |
 | `-V, --version`       | Show CLI version                                          |
 | `-h, --help`          | Show help for any command                                 |
 
-## For AI Agents — Advanced Usage
+## Capability Discovery
 
-For AI agents (Claude Code, Cursor, Codex, etc.), we **strongly recommend** installing [PixVerse Skills](https://github.com/PixVerseAI/skills) — a comprehensive skill library that teaches agents how to use PixVerse CLI correctly with full model constraints, multi-step pipelines, and error handling.
-
-For lightweight discovery, the public repo includes the same machine-readable
-capability bundle at `capabilities.json` that the npm package installs as
-`dist/capabilities.json`. Query the installed version directly without signing
-in or making a network request:
+Use the installed CLI to check which commands, models, and parameters are
+available. These queries work offline without signing in.
 
 ```bash
 pixverse capabilities --json
 pixverse capabilities create --json
-pixverse capabilities create video --model v6 --json
+pixverse capabilities create video --model pixverse-v7 --json
 ```
 
-The file uses a normalized compact encoding to avoid repeating shared
-parameters and model metadata. When a model parameter has a `description_ref`,
-use it as a zero-based index into `capability_domains.create.shared_descriptions`.
-`capabilities create` expands the selected mode
-and model into a query-ready structure.
+The public repository includes [capabilities.json](capabilities.json). The npm
+package installs the same bundle at `dist/capabilities.json`. It stores shared
+parameters and model metadata once. Use `description_ref` as a zero-based index
+into `capability_domains.create.shared_descriptions`, or run
+`pixverse capabilities create` with a mode and model to get the expanded values.
 
 Canvas node schemas and route mappings are queried live instead of being
 duplicated in the bundled file. Use
@@ -1079,27 +1051,12 @@ the installed CLI's model and parameter rules. Use
 `pixverse canvas node schema --node-type <type> --json` when the unmodified
 Canvas response is required.
 
-**Install via Skills CLI:**
-
-```bash
-npx skills add https://github.com/pixverseai/skills --skill pixverse-ai-image-and-video-generator
-```
-
-**Or browse on ClawHub:**
-
-[https://clawhub.ai/pixverse-official/pixverse-ai-image-and-video-generator](https://clawhub.ai/pixverse-official/pixverse-ai-image-and-video-generator)
-
-Skills include:
-
-- Per-model parameter constraints (which models support which modes, quality levels, durations, aspect ratios)
-- End-to-end workflows for text-to-video, storyboard-to-video, and video production
-- Prompt optimization techniques for better generation quality
-- Batch creation patterns and error handling strategies
-
 ## Links
 
-- [PixVerse Website](https://pixverse.ai)
-- [PixVerse Skills](https://github.com/PixVerseAI/skills) — Agent skill library
+- [PixVerse](https://app.pixverse.ai)
+- [Agent Hub](https://app.pixverse.ai/plugin)
+- [PixVerse Skills](https://github.com/PixVerseAI/skills)
+- [PixVerse Agent Plugin](https://github.com/PixVerseAI/agent-plugin)
 - [npm Package](https://www.npmjs.com/package/pixverse)
 - [Changelog](https://github.com/PixVerseAI/cli/blob/main/CHANGELOG.md)
 - [Report Issues](https://github.com/PixVerseAI/cli/issues)

@@ -5,7 +5,7 @@
   "cli": {
     "name": "pixverse",
     "package": "pixverse",
-    "version": "1.5.5",
+    "version": "1.5.6",
     "binary": "pixverse",
     "node": ">=22.12.0",
     "description": "PixVerse CLI - generate videos and images from the command line"
@@ -212,7 +212,7 @@
         "--prompt <text>": "Prompt text - literal, a local file path, or - for stdin (required)",
         "--image <input>": "Single image input: file path, HTTPS URL, image ID, or media path. JPEG, PNG, and WebP uploads are compressed as needed to fit 4096x4096 and 20 MB.",
         "--images <inputs...>": "Multiple image inputs: file paths, HTTPS URLs, image IDs, or media paths. JPEG, PNG, and WebP uploads are compressed as needed to fit 4096x4096 and 20 MB.",
-        "-m, --model <model>": "Image model (including gemini-nano-banana-3)",
+        "-m, --model <model>": "Image model (including gemini-nano-banana-3 and muse-image-2, which generates 2K PNGs and accepts up to 10 references)",
         "-q, --quality <quality>": "Image quality (case-insensitive aliases: 1K=1080p, 2K=1440p, 4K=2160p, 8K=4320p; 1.5K=1.5k). GIF frame sizes (maximum frames): 384x384 (16), 512x512 (16), 720x720 (16), 960x960 (9), 512x288 (16), 768x432 (16), 1024x576 (12), 288x512 (16), 432x768 (16), 576x1024 (12). Default: 384x384.",
         "--output-format <format>": "Image output format (model-specific): png, jpeg (or jpg), webp, gif, svg",
         "--complexity <level>": "Generation complexity (low, medium, high)",
@@ -422,13 +422,13 @@
     },
     {
       "cmd": "pixverse create draft-final",
-      "desc": "Create a paid Final from a Draft. PixVerse V7 supports 720p or 1080p and ignores Relax mode. Seedance 2.5 supports 1080p or 2160p. Kling 4.5 supports 1080p only. Never automatically retry.",
+      "desc": "Create a paid Final from a Draft. PixVerse V7 supports 720p, 1080p or 1440p and ignores Relax mode. Seedance 2.5 supports 1080p or 2160p. Kling 4.5 supports 1080p only. Never automatically retry.",
       "run": true,
       "auth": true,
       "effect": "creates_remote_media_asset",
       "options": {
         "--video-id <id>": "Source Draft video ID",
-        "--quality <quality>": "Final resolution by source model: 720p | 1080p | 2160p (default: 1080p)",
+        "--quality <quality>": "Final resolution by source model: 720p | 1080p | 1440p | 2160p (default: 1080p)",
         "--relax-mode [boolean]": "Set Relax mode: true | false (bare flag enables; omitted in CN)",
         "--no-relax-mode": "Disable Relax mode (omitted in CN) | negates: relaxMode",
         "--no-wait": "Return immediately without polling | negates: wait",
@@ -3054,61 +3054,52 @@
         "seedance-2.0-fast": "Seedance 2.0 Fast",
         "seedance-2.0-mini": "Seedance 2.0 Mini",
         "muse-video-2": "Muse Video 2",
-        "minimax-h3": "MiniMax H3",
-        "minimax-h3-max": "MiniMax H3 Max",
-        "flux-3.0": "FLUX 3",
-        "wan-3.0": "Wan 3.0",
         "happywan": "HappyWan",
-        "gemini-omni-flash": "Google Gemini Omni",
+        "wan-3.0": "Wan 3.0",
         "kling-4.5-preview": "Kling 4.5 Preview",
         "kling-4.5-preview-480draft": "Kling 4.5 Preview Draft",
         "kling-4.0": "Kling 4.0",
-        "kling-o3-pro": "Kling O3 Pro",
-        "kling-o3-standard": "Kling O3 Standard",
-        "kling-o3-4k": "Kling O3 4K",
-        "kling-3.0-pro": "Kling 3.0 Pro",
-        "kling-3.0-standard": "Kling 3.0 Standard",
-        "kling-3.0-4k": "Kling 3.0 4K",
+        "minimax-h3": "MiniMax H3",
+        "minimax-h3-max": "MiniMax H3 Max",
+        "gemini-omni-flash": "Google Gemini Omni",
+        "flux-3.0": "FLUX 3",
         "grok-imagine-1.5": "Grok Imagine 1.5",
         "grok-imagine": "Grok Imagine",
-        "veo-3.1-lite": "Veo 3.1 Lite",
-        "veo-3.1-standard": "Veo 3.1 Standard",
-        "veo-3.1-fast": "Veo 3.1 Fast",
-        "seedream-5.5": "Seedream 5.5",
-        "gpt-image-2.5-flare": "GPT Image 2.5 Flare",
-        "gpt-image-2.5-sunburst": "GPT Image 2.5 Sunburst",
-        "gpt-image-2.6-flare": "GPT Image 2.6 Flare",
-        "gpt-image-2.6-sunburst": "GPT Image 2.6 Sunburst",
-        "gpt-image-2.0": "GPT Image 2",
         "gemini-nano-banana-3": "Nano Banana 3",
         "gemini-nano-banana-2.1": "Nano Banana 2.1",
+        "gemini-3.0": "Nano Banana Pro",
         "gemini-3.1-flash": "Nano Banana 2",
         "gemini-3.1-flash-lite": "Nano Banana 2 Lite",
-        "qwen-image": "Qwen-image",
-        "minimax-h3-image": "MiniMax H3 Image",
-        "gemini-3.0": "Nano Banana Pro",
         "gemini-2.5-flash": "Nano Banana",
+        "gpt-image-2.6-sunburst": "GPT Image 2.6 Sunburst",
+        "gpt-image-2.6-flare": "GPT Image 2.6 Flare",
+        "gpt-image-2.5-sunburst": "GPT Image 2.5 Sunburst",
+        "gpt-image-2.5-flare": "GPT Image 2.5 Flare",
+        "gpt-image-2.0": "GPT Image 2",
+        "seedream-5.5": "Seedream 5.5",
         "seedream-5.0-pro": "Seedream 5.0 Pro",
         "seedream-4.0": "Seedream 4.0",
-        "krea-3": "Krea 3",
-        "krea-2": "Krea 2",
+        "muse-image-2": "Muse Image 2",
         "kling-image-4.0": "Kling Image 4.0",
         "kling-image-o3": "Kling Image O3",
         "kling-image-v3": "Kling Image V3",
+        "minimax-h3-image": "MiniMax H3 Image",
+        "qwen-image": "Qwen-image",
         "midjourney-v8.2": "Midjourney V8.2",
         "midjourney-niji-v7": "Niji V7",
+        "krea-3": "Krea 3",
+        "krea-2": "Krea 2",
         "seed-audio-1-5": "Seed Audio 1.5",
         "speech-2.8-hd": "MiniMax Speech 2.8 HD",
         "speech-2.8-turbo": "MiniMax Speech 2.8 Turbo",
         "eleven-v4": "Eleven v4",
         "eleven-v4-turbo": "Eleven v4 Turbo",
-        "eleven-multilingual-v2": "Eleven Multilingual v2",
         "eleven-v3": "Eleven v3",
+        "eleven-multilingual-v2": "Eleven Multilingual v2",
         "eleven-turbo-v2.5": "Eleven Turbo v2.5",
         "music-3.0": "MiniMax Music 3.0",
         "music-2.6": "MiniMax Music 2.6",
         "music-v2": "ElevenLabs Music V2",
-        "music-v1": "ElevenLabs Music",
         "lyria-3-pro-preview": "Google Lyria 3 Pro"
       },
       "shared_parameters": {
@@ -3257,13 +3248,9 @@
         }
       },
       "shared_descriptions": [
-        "Draft Mode creates a 480p sample. Use create draft-final with its video ID to request a separate 720p or 1080p Final.",
-        "The model ID fixes the submitted quality to 1080p.",
-        "The model ID fixes the submitted quality to 720p.",
-        "The model ID fixes the submitted quality to 2160p.",
+        "Draft Mode creates a 480p sample. Use create draft-final with its video ID to request a separate 720p, 1080p or 1440p Final.",
         "The CLI ignores --audio / --no-audio. Videos may still include audio.",
         "Enable generated audio.",
-        "Audio is always enabled for this model.",
         "The CLI ignores --multi-shot / --no-multi-shot. Videos may still have multiple shots.",
         "PixVerse V7 models do not support Relax mode.",
         "The CLI ignores --off-peak. The server handles scheduling.",
@@ -3311,26 +3298,17 @@
             "seedance-2.0-fast",
             "seedance-2.0-mini",
             "muse-video-2",
-            "minimax-h3",
-            "minimax-h3-max",
-            "flux-3.0",
-            "wan-3.0",
             "happywan",
-            "gemini-omni-flash",
+            "wan-3.0",
             "kling-4.5-preview",
             "kling-4.5-preview-480draft",
             "kling-4.0",
-            "kling-o3-pro",
-            "kling-o3-standard",
-            "kling-o3-4k",
-            "kling-3.0-pro",
-            "kling-3.0-standard",
-            "kling-3.0-4k",
+            "minimax-h3",
+            "minimax-h3-max",
+            "gemini-omni-flash",
+            "flux-3.0",
             "grok-imagine-1.5",
-            "grok-imagine",
-            "veo-3.1-lite",
-            "veo-3.1-standard",
-            "veo-3.1-fast"
+            "grok-imagine"
           ],
           "model_parameters": {
             "duration": {
@@ -3423,17 +3401,11 @@
                 ],
                 "default": 5
               },
-              "minimax-h3": {
-                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "minimax-h3-max": {
-                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "flux-3.0": {
+              "happywan": {
                 "enum": [
-                  5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+                  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+                  34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45
                 ],
                 "default": 5
               },
@@ -3443,18 +3415,6 @@
                   19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
                 ],
                 "default": 5
-              },
-              "happywan": {
-                "enum": [
-                  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-                  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
-                  34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45
-                ],
-                "default": 5
-              },
-              "gemini-omni-flash": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10],
-                "default": 8
               },
               "kling-4.5-preview": {
                 "enum": [
@@ -3479,28 +3439,22 @@
                 ],
                 "default": 5
               },
-              "kling-o3-pro": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "minimax-h3": {
+                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
               },
-              "kling-o3-standard": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "minimax-h3-max": {
+                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
               },
-              "kling-o3-4k": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
+              "gemini-omni-flash": {
+                "enum": [3, 4, 5, 6, 7, 8, 9, 10],
+                "default": 8
               },
-              "kling-3.0-pro": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "kling-3.0-standard": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "kling-3.0-4k": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "flux-3.0": {
+                "enum": [
+                  5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+                ],
                 "default": 5
               },
               "grok-imagine-1.5": {
@@ -3510,18 +3464,6 @@
               "grok-imagine": {
                 "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
-              },
-              "veo-3.1-lite": {
-                "enum": [4, 6, 8],
-                "default": 4
-              },
-              "veo-3.1-standard": {
-                "enum": [4, 6, 8],
-                "default": 4
-              },
-              "veo-3.1-fast": {
-                "enum": [4, 6, 8],
-                "default": 4
               }
             },
             "quality": {
@@ -3600,34 +3542,14 @@
                 "default": "720p",
                 "on_invalid": "reject"
               },
-              "minimax-h3": {
-                "supported": true,
-                "enum": ["768p", "1440p"],
-                "default": "1440p"
-              },
-              "minimax-h3-max": {
-                "supported": true,
-                "enum": ["480p", "768p", "1080p"],
-                "default": "768p"
-              },
-              "flux-3.0": {
-                "supported": true,
-                "enum": ["720p", "1080p"],
-                "default": "720p"
-              },
-              "wan-3.0": {
-                "supported": true,
-                "enum": ["480p", "720p", "1080p"],
-                "default": "720p"
-              },
               "happywan": {
                 "supported": true,
                 "enum": ["480p", "720p", "1080p"],
                 "default": "480p"
               },
-              "gemini-omni-flash": {
+              "wan-3.0": {
                 "supported": true,
-                "enum": ["720p"],
+                "enum": ["480p", "720p", "1080p"],
                 "default": "720p"
               },
               "kling-4.5-preview": {
@@ -3647,29 +3569,25 @@
                 "enum": ["720p", "1080p", "2160p"],
                 "default": "1080p"
               },
-              "kling-o3-pro": {
-                "supported": false,
-                "description_ref": 1
+              "minimax-h3": {
+                "supported": true,
+                "enum": ["768p", "1440p"],
+                "default": "1440p"
               },
-              "kling-o3-standard": {
-                "supported": false,
-                "description_ref": 2
+              "minimax-h3-max": {
+                "supported": true,
+                "enum": ["480p", "768p", "1080p"],
+                "default": "768p"
               },
-              "kling-o3-4k": {
-                "supported": false,
-                "description_ref": 3
+              "gemini-omni-flash": {
+                "supported": true,
+                "enum": ["720p"],
+                "default": "720p"
               },
-              "kling-3.0-pro": {
-                "supported": false,
-                "description_ref": 1
-              },
-              "kling-3.0-standard": {
-                "supported": false,
-                "description_ref": 2
-              },
-              "kling-3.0-4k": {
-                "supported": false,
-                "description_ref": 3
+              "flux-3.0": {
+                "supported": true,
+                "enum": ["720p", "1080p"],
+                "default": "720p"
               },
               "grok-imagine-1.5": {
                 "supported": true,
@@ -3679,21 +3597,6 @@
               "grok-imagine": {
                 "supported": true,
                 "enum": ["480p", "720p"],
-                "default": "720p"
-              },
-              "veo-3.1-lite": {
-                "supported": true,
-                "enum": ["720p", "1080p"],
-                "default": "720p"
-              },
-              "veo-3.1-standard": {
-                "supported": true,
-                "enum": ["720p", "1080p", "2160p"],
-                "default": "720p"
-              },
-              "veo-3.1-fast": {
-                "supported": true,
-                "enum": ["720p", "1080p", "2160p"],
                 "default": "720p"
               }
             },
@@ -3807,44 +3710,15 @@
                 "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "auto"],
                 "default": "16:9"
               },
-              "minimax-h3": {
-                "supported": true,
-                "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "auto"],
-                "default": "16:9"
-              },
-              "minimax-h3-max": {
-                "supported": true,
-                "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "auto"],
-                "default": "16:9"
-              },
-              "flux-3.0": {
-                "supported": true,
-                "enum": [
-                  "auto",
-                  "21:9",
-                  "2:1",
-                  "16:9",
-                  "4:3",
-                  "1:1",
-                  "3:4",
-                  "9:16"
-                ],
-                "default": "16:9"
-              },
-              "wan-3.0": {
-                "supported": true,
-                "enum": ["auto", "16:9", "4:3", "1:1", "3:4", "9:16"],
-                "default": "auto"
-              },
               "happywan": {
                 "supported": true,
                 "enum": ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
                 "default": "auto"
               },
-              "gemini-omni-flash": {
+              "wan-3.0": {
                 "supported": true,
-                "enum": ["16:9", "9:16"],
-                "default": "16:9"
+                "enum": ["auto", "16:9", "4:3", "1:1", "3:4", "9:16"],
+                "default": "auto"
               },
               "kling-4.5-preview": {
                 "supported": true,
@@ -3861,34 +3735,33 @@
                 "enum": ["16:9", "9:16", "3:4", "4:3", "1:1", "21:9"],
                 "default": "16:9"
               },
-              "kling-o3-pro": {
+              "minimax-h3": {
                 "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
+                "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "auto"],
                 "default": "16:9"
               },
-              "kling-o3-standard": {
+              "minimax-h3-max": {
                 "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
+                "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "auto"],
                 "default": "16:9"
               },
-              "kling-o3-4k": {
+              "gemini-omni-flash": {
                 "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
+                "enum": ["16:9", "9:16"],
                 "default": "16:9"
               },
-              "kling-3.0-pro": {
+              "flux-3.0": {
                 "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
-                "default": "16:9"
-              },
-              "kling-3.0-standard": {
-                "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
-                "default": "16:9"
-              },
-              "kling-3.0-4k": {
-                "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
+                "enum": [
+                  "auto",
+                  "21:9",
+                  "2:1",
+                  "16:9",
+                  "4:3",
+                  "1:1",
+                  "3:4",
+                  "9:16"
+                ],
                 "default": "16:9"
               },
               "grok-imagine-1.5": {
@@ -3899,212 +3772,150 @@
                 "supported": true,
                 "enum": ["16:9", "4:3", "1:1", "9:16", "3:4", "3:2", "2:3"],
                 "default": "16:9"
-              },
-              "veo-3.1-lite": {
-                "supported": true,
-                "enum": ["16:9", "9:16"],
-                "default": "16:9"
-              },
-              "veo-3.1-standard": {
-                "supported": true,
-                "enum": ["16:9", "9:16"],
-                "default": "16:9"
-              },
-              "veo-3.1-fast": {
-                "supported": true,
-                "enum": ["16:9", "9:16"],
-                "default": "16:9"
               }
             },
             "audio": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "v6": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "pixverse-c1": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.0-standard": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.0-fast": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.0-mini": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "muse-video-2": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "flux-3.0": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "wan-3.0": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 1
               },
               "happywan": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
-              "gemini-omni-flash": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
+              "wan-3.0": {
+                "supported": true,
+                "on_invalid": "reject",
+                "description_ref": 2
               },
               "kling-4.5-preview": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "kling-4.5-preview-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
-              "kling-o3-pro": {
+              "minimax-h3": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 1
+              },
+              "minimax-h3-max": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 1
+              },
+              "gemini-omni-flash": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 1
+              },
+              "flux-3.0": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-o3-standard": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-o3-4k": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-3.0-pro": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-3.0-standard": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-3.0-4k": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "grok-imagine-1.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "grok-imagine": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "veo-3.1-lite": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "veo-3.1-standard": {
-                "supported": true,
-                "default": true,
-                "on_invalid": "adjust",
-                "description_ref": 6
-              },
-              "veo-3.1-fast": {
-                "supported": true,
-                "default": true,
-                "on_invalid": "adjust",
-                "description_ref": 6
+                "description_ref": 1
               }
             },
             "multi_shot": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "v6": {
                 "supported": true
@@ -4112,186 +3923,141 @@
               "pixverse-c1": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.0-standard": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.0-fast": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "seedance-2.0-mini": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "muse-video-2": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "flux-3.0": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "wan-3.0": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "happywan": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
-              "gemini-omni-flash": {
+              "wan-3.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "kling-4.5-preview": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "kling-4.5-preview-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
-              "kling-o3-pro": {
+              "minimax-h3": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
-              "kling-o3-standard": {
+              "minimax-h3-max": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
-              "kling-o3-4k": {
+              "gemini-omni-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
-              "kling-3.0-pro": {
+              "flux-3.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "kling-3.0-standard": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "kling-3.0-4k": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "grok-imagine-1.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               },
               "grok-imagine": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "veo-3.1-lite": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "veo-3.1-standard": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
-              },
-              "veo-3.1-fast": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 7
+                "description_ref": 3
               }
             },
             "relax_mode": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               }
             },
             "off_peak": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "v6": {
                 "supported": true
@@ -4302,147 +4068,102 @@
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-standard": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-fast": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-mini": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "muse-video-2": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "flux-3.0": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "wan-3.0": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "happywan": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "gemini-omni-flash": {
+              "wan-3.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "kling-4.5-preview": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "kling-4.5-preview-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-pro": {
+              "minimax-h3": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-standard": {
+              "minimax-h3-max": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-4k": {
+              "gemini-omni-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-3.0-pro": {
+              "flux-3.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "kling-3.0-standard": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "kling-3.0-4k": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "grok-imagine-1.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "grok-imagine": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "veo-3.1-lite": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "veo-3.1-standard": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "veo-3.1-fast": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               }
             },
             "prompt": {
@@ -4474,36 +4195,6 @@
                   "count": {
                     "max": 1,
                     "on_invalid": "adjust"
-                  }
-                }
-              }
-            ],
-            "veo-3.1-standard": [
-              {
-                "id": "veo-1080p-duration",
-                "description": "1080p requires an 8-second video.",
-                "when": {
-                  "quality": "1080p"
-                },
-                "parameters": {
-                  "duration": {
-                    "enum": [8],
-                    "default": 8
-                  }
-                }
-              }
-            ],
-            "veo-3.1-fast": [
-              {
-                "id": "veo-1080p-duration",
-                "description": "1080p requires an 8-second video.",
-                "when": {
-                  "quality": "1080p"
-                },
-                "parameters": {
-                  "duration": {
-                    "enum": [8],
-                    "default": 8
                   }
                 }
               }
@@ -4719,7 +4410,7 @@
           "capability_id": "create.image",
           "command": "pixverse create image",
           "description": "Create an image from text and optional reference images.",
-          "default_model": "seedream-5.5",
+          "default_model": "gemini-nano-banana-3",
           "parameters": {
             "images": {
               "flag": "--images",
@@ -4733,7 +4424,7 @@
               "flag": "--model",
               "type": "string",
               "required": false,
-              "default": "seedream-5.5",
+              "default": "gemini-nano-banana-3",
               "on_invalid": "reject",
               "description": "Image generation model.",
               "enum_ref": "model_ids"
@@ -4856,61 +4547,42 @@
             }
           },
           "model_ids": [
-            "seedream-5.5",
-            "gpt-image-2.5-flare",
-            "gpt-image-2.5-sunburst",
-            "gpt-image-2.6-flare",
-            "gpt-image-2.6-sunburst",
-            "gpt-image-2.0",
             "gemini-nano-banana-3",
             "gemini-nano-banana-2.1",
+            "gemini-3.0",
             "gemini-3.1-flash",
             "gemini-3.1-flash-lite",
-            "qwen-image",
-            "minimax-h3-image",
-            "gemini-3.0",
             "gemini-2.5-flash",
+            "gpt-image-2.6-sunburst",
+            "gpt-image-2.6-flare",
+            "gpt-image-2.5-sunburst",
+            "gpt-image-2.5-flare",
+            "gpt-image-2.0",
+            "seedream-5.5",
             "seedream-5.0-pro",
             "seedream-4.0",
-            "krea-3",
-            "krea-2",
+            "muse-image-2",
             "kling-image-4.0",
             "kling-image-o3",
             "kling-image-v3",
+            "minimax-h3-image",
+            "qwen-image",
             "midjourney-v8.2",
-            "midjourney-niji-v7"
+            "midjourney-niji-v7",
+            "krea-3",
+            "krea-2"
           ],
           "model_parameters": {
             "quality": {
-              "seedream-5.5": {
-                "enum": ["1080p", "1.5k", "1440p"],
-                "default": "1080p"
-              },
-              "gpt-image-2.5-flare": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
-              "gpt-image-2.5-sunburst": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
-              "gpt-image-2.6-flare": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
-              "gpt-image-2.6-sunburst": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
-              "gpt-image-2.0": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
               "gemini-nano-banana-3": {
                 "enum": ["1080p", "1440p", "2160p", "4320p"],
                 "default": "1080p"
               },
               "gemini-nano-banana-2.1": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "gemini-3.0": {
                 "enum": ["1080p", "1440p", "2160p"],
                 "default": "1080p"
               },
@@ -4922,20 +4594,32 @@
                 "enum": ["1080p"],
                 "default": "1080p"
               },
-              "qwen-image": {
-                "enum": ["720p", "1080p"],
-                "default": "1080p"
-              },
-              "minimax-h3-image": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
-              "gemini-3.0": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
               "gemini-2.5-flash": {
                 "enum": ["1080p"],
+                "default": "1080p"
+              },
+              "gpt-image-2.6-sunburst": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "gpt-image-2.6-flare": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "gpt-image-2.5-sunburst": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "gpt-image-2.5-flare": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "gpt-image-2.0": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "seedream-5.5": {
+                "enum": ["1080p", "1.5k", "1440p"],
                 "default": "1080p"
               },
               "seedream-5.0-pro": {
@@ -4946,13 +4630,9 @@
                 "enum": ["1080p", "1440p", "2160p"],
                 "default": "1080p"
               },
-              "krea-3": {
-                "enum": ["1080p", "1440p", "2160p"],
-                "default": "1080p"
-              },
-              "krea-2": {
-                "enum": ["1080p"],
-                "default": "1080p"
+              "muse-image-2": {
+                "enum": ["1440p"],
+                "default": "1440p"
               },
               "kling-image-4.0": {
                 "enum": ["1440p", "2160p", "4320p"],
@@ -4966,6 +4646,14 @@
                 "enum": ["1080p", "1440p"],
                 "default": "1080p"
               },
+              "minimax-h3-image": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "qwen-image": {
+                "enum": ["720p", "1080p"],
+                "default": "1080p"
+              },
               "midjourney-v8.2": {
                 "enum": ["1080p"],
                 "default": "1080p"
@@ -4973,100 +4661,17 @@
               "midjourney-niji-v7": {
                 "enum": ["1080p"],
                 "default": "1080p"
+              },
+              "krea-3": {
+                "enum": ["1080p", "1440p", "2160p"],
+                "default": "1080p"
+              },
+              "krea-2": {
+                "enum": ["1080p"],
+                "default": "1080p"
               }
             },
             "aspect_ratio": {
-              "seedream-5.5": {
-                "enum": [
-                  "auto",
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "5:4",
-                  "4:5",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "gpt-image-2.5-flare": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "2:1",
-                  "1:2",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "gpt-image-2.5-sunburst": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "2:1",
-                  "1:2",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "gpt-image-2.6-flare": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "2:1",
-                  "1:2",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "gpt-image-2.6-sunburst": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "2:1",
-                  "1:2",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "gpt-image-2.0": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "2:1",
-                  "1:2",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
               "gemini-nano-banana-3": {
                 "enum": [
                   "auto",
@@ -5107,6 +4712,22 @@
                 ],
                 "default": "16:9"
               },
+              "gemini-3.0": {
+                "enum": [
+                  "auto",
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "5:4",
+                  "4:5",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
               "gemini-3.1-flash": {
                 "enum": [
                   "auto",
@@ -5139,54 +4760,98 @@
                 ],
                 "default": "16:9"
               },
-              "qwen-image": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "5:4",
-                  "4:5",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "minimax-h3-image": {
-                "enum": [
-                  "auto",
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "5:4",
-                  "4:5",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "gemini-3.0": {
-                "enum": [
-                  "auto",
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "5:4",
-                  "4:5",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
               "gemini-2.5-flash": {
+                "enum": [
+                  "auto",
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "5:4",
+                  "4:5",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "gpt-image-2.6-sunburst": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "2:1",
+                  "1:2",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "gpt-image-2.6-flare": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "2:1",
+                  "1:2",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "gpt-image-2.5-sunburst": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "2:1",
+                  "1:2",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "gpt-image-2.5-flare": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "2:1",
+                  "1:2",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "gpt-image-2.0": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "2:1",
+                  "1:2",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "seedream-5.5": {
                 "enum": [
                   "auto",
                   "1:1",
@@ -5233,6 +4898,125 @@
                   "21:9"
                 ],
                 "default": "16:9"
+              },
+              "muse-image-2": {
+                "enum": [
+                  "1:1",
+                  "5:4",
+                  "4:3",
+                  "3:2",
+                  "16:9",
+                  "2:1",
+                  "21:9",
+                  "4:5",
+                  "3:4",
+                  "2:3",
+                  "9:16",
+                  "1:2"
+                ],
+                "on_invalid": "reject",
+                "default": "1:1"
+              },
+              "kling-image-4.0": {
+                "enum": [
+                  "auto",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "auto"
+              },
+              "kling-image-o3": {
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "kling-image-v3": {
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "minimax-h3-image": {
+                "enum": [
+                  "auto",
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "5:4",
+                  "4:5",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "qwen-image": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "5:4",
+                  "4:5",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "default": "16:9"
+              },
+              "midjourney-v8.2": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "4:5",
+                  "5:4",
+                  "21:9"
+                ],
+                "default": "1:1"
+              },
+              "midjourney-niji-v7": {
+                "enum": [
+                  "1:1",
+                  "16:9",
+                  "9:16",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "4:5",
+                  "5:4",
+                  "21:9"
+                ],
+                "default": "1:1"
               },
               "krea-3": {
                 "enum": [
@@ -5262,104 +5046,17 @@
                   "9:16"
                 ],
                 "default": "1:1"
-              },
-              "kling-image-4.0": {
-                "enum": [
-                  "auto",
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "auto"
-              },
-              "kling-image-o3": {
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "kling-image-v3": {
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "21:9"
-                ],
-                "default": "16:9"
-              },
-              "midjourney-v8.2": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "4:5",
-                  "5:4",
-                  "21:9"
-                ],
-                "default": "1:1"
-              },
-              "midjourney-niji-v7": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "4:3",
-                  "3:4",
-                  "3:2",
-                  "2:3",
-                  "4:5",
-                  "5:4",
-                  "21:9"
-                ],
-                "default": "1:1"
               }
             },
             "images": {
-              "seedream-5.5": {
-                "max_count": 10
-              },
-              "gpt-image-2.5-flare": {
-                "max_count": 16
-              },
-              "gpt-image-2.5-sunburst": {
-                "max_count": 16
-              },
-              "gpt-image-2.6-flare": {
-                "max_count": 16,
-                "description_ref": 10
-              },
-              "gpt-image-2.6-sunburst": {
-                "max_count": 16,
-                "description_ref": 10
-              },
-              "gpt-image-2.0": {
-                "max_count": 9
-              },
               "gemini-nano-banana-3": {
                 "max_count": 14
               },
               "gemini-nano-banana-2.1": {
                 "max_count": 14
+              },
+              "gemini-3.0": {
+                "max_count": 9
               },
               "gemini-3.1-flash": {
                 "max_count": 9
@@ -5367,17 +5064,28 @@
               "gemini-3.1-flash-lite": {
                 "max_count": 14
               },
-              "qwen-image": {
-                "max_count": 3
-              },
-              "minimax-h3-image": {
-                "max_count": 16
-              },
-              "gemini-3.0": {
-                "max_count": 9
-              },
               "gemini-2.5-flash": {
                 "max_count": 3
+              },
+              "gpt-image-2.6-sunburst": {
+                "max_count": 16,
+                "description_ref": 6
+              },
+              "gpt-image-2.6-flare": {
+                "max_count": 16,
+                "description_ref": 6
+              },
+              "gpt-image-2.5-sunburst": {
+                "max_count": 16
+              },
+              "gpt-image-2.5-flare": {
+                "max_count": 16
+              },
+              "gpt-image-2.0": {
+                "max_count": 9
+              },
+              "seedream-5.5": {
+                "max_count": 10
               },
               "seedream-5.0-pro": {
                 "max_count": 10
@@ -5385,11 +5093,8 @@
               "seedream-4.0": {
                 "max_count": 6
               },
-              "krea-3": {
-                "max_count": 8
-              },
-              "krea-2": {
-                "max_count": 1
+              "muse-image-2": {
+                "max_count": 10
               },
               "kling-image-4.0": {
                 "max_count": 10
@@ -5400,32 +5105,75 @@
               "kling-image-v3": {
                 "max_count": 1
               },
+              "minimax-h3-image": {
+                "max_count": 16
+              },
+              "qwen-image": {
+                "max_count": 3
+              },
               "midjourney-v8.2": {
                 "max_count": 4,
-                "description_ref": 11
+                "description_ref": 7
               },
               "midjourney-niji-v7": {
                 "max_count": 4,
-                "description_ref": 11
+                "description_ref": 7
+              },
+              "krea-3": {
+                "max_count": 8
+              },
+              "krea-2": {
+                "max_count": 1
+              }
+            },
+            "seed": {
+              "gemini-nano-banana-3": {
+                "default": null,
+                "description_ref": 8
+              },
+              "gemini-nano-banana-2.1": {
+                "default": null,
+                "description_ref": 8
+              },
+              "gpt-image-2.6-sunburst": {
+                "default": null,
+                "description_ref": 8
+              },
+              "gpt-image-2.6-flare": {
+                "default": null,
+                "description_ref": 8
+              },
+              "muse-image-2": {
+                "default": null,
+                "description_ref": 8
+              },
+              "kling-image-4.0": {
+                "default": null,
+                "description_ref": 8
+              },
+              "minimax-h3-image": {
+                "default": null,
+                "description_ref": 8
+              },
+              "midjourney-v8.2": {
+                "default": null,
+                "description_ref": 8
+              },
+              "midjourney-niji-v7": {
+                "default": null,
+                "description_ref": 8
+              },
+              "krea-3": {
+                "default": null,
+                "description_ref": 8
+              },
+              "krea-2": {
+                "default": null,
+                "description_ref": 8
               }
             },
             "background": {
-              "seedream-5.5": {
-                "supported": true,
-                "enum": ["auto", "transparent", "opaque"],
-                "default": "auto"
-              },
-              "gpt-image-2.5-flare": {
-                "supported": true,
-                "enum": ["auto", "transparent", "opaque"],
-                "default": "auto"
-              },
-              "gpt-image-2.5-sunburst": {
-                "supported": true,
-                "enum": ["auto", "transparent", "opaque"],
-                "default": "auto"
-              },
-              "gpt-image-2.6-flare": {
+              "gemini-nano-banana-3": {
                 "supported": true,
                 "enum": ["auto", "transparent", "opaque"],
                 "default": "auto"
@@ -5435,19 +5183,39 @@
                 "enum": ["auto", "transparent", "opaque"],
                 "default": "auto"
               },
-              "gemini-nano-banana-3": {
+              "gpt-image-2.6-flare": {
+                "supported": true,
+                "enum": ["auto", "transparent", "opaque"],
+                "default": "auto"
+              },
+              "gpt-image-2.5-sunburst": {
+                "supported": true,
+                "enum": ["auto", "transparent", "opaque"],
+                "default": "auto"
+              },
+              "gpt-image-2.5-flare": {
+                "supported": true,
+                "enum": ["auto", "transparent", "opaque"],
+                "default": "auto"
+              },
+              "seedream-5.5": {
                 "supported": true,
                 "enum": ["auto", "transparent", "opaque"],
                 "default": "auto"
               }
             },
             "detail_level": {
-              "gpt-image-2.5-flare": {
+              "gemini-nano-banana-3": {
                 "supported": true,
-                "default": "low",
-                "enum": ["low", "medium", "high", "xhigh", "max"]
+                "default": "medium",
+                "enum": ["minimal", "medium", "high"]
               },
-              "gpt-image-2.5-sunburst": {
+              "gemini-nano-banana-2.1": {
+                "supported": true,
+                "default": "medium",
+                "enum": ["minimal", "medium", "high"]
+              },
+              "gpt-image-2.6-sunburst": {
                 "supported": true,
                 "default": "low",
                 "enum": ["low", "medium", "high", "xhigh", "max"]
@@ -5457,7 +5225,12 @@
                 "default": "low",
                 "enum": ["low", "medium", "high", "xhigh", "max"]
               },
-              "gpt-image-2.6-sunburst": {
+              "gpt-image-2.5-sunburst": {
+                "supported": true,
+                "default": "low",
+                "enum": ["low", "medium", "high", "xhigh", "max"]
+              },
+              "gpt-image-2.5-flare": {
                 "supported": true,
                 "default": "low",
                 "enum": ["low", "medium", "high", "xhigh", "max"]
@@ -5466,16 +5239,6 @@
                 "supported": true,
                 "default": "low",
                 "enum": ["low", "medium", "high"]
-              },
-              "gemini-nano-banana-3": {
-                "supported": true,
-                "default": "medium",
-                "enum": ["minimal", "medium", "high"]
-              },
-              "gemini-nano-banana-2.1": {
-                "supported": true,
-                "default": "medium",
-                "enum": ["minimal", "medium", "high"]
               },
               "krea-3": {
                 "supported": true,
@@ -5489,13 +5252,13 @@
               }
             },
             "output_format": {
-              "gpt-image-2.6-flare": {
+              "gpt-image-2.6-sunburst": {
                 "supported": true,
                 "enum": ["png", "jpeg", "webp", "gif", "svg"],
                 "default": "png",
                 "on_invalid": "adjust"
               },
-              "gpt-image-2.6-sunburst": {
+              "gpt-image-2.6-flare": {
                 "supported": true,
                 "enum": ["png", "jpeg", "webp", "gif", "svg"],
                 "default": "png",
@@ -5509,57 +5272,22 @@
               }
             },
             "complexity": {
-              "gpt-image-2.6-flare": {
+              "gpt-image-2.6-sunburst": {
                 "supported": true,
                 "enum": ["low", "medium", "high"],
                 "default": "high"
               },
-              "gpt-image-2.6-sunburst": {
+              "gpt-image-2.6-flare": {
                 "supported": true,
                 "enum": ["low", "medium", "high"],
                 "default": "high"
               }
             },
-            "seed": {
-              "gpt-image-2.6-flare": {
-                "default": null,
-                "description_ref": 12
-              },
-              "gpt-image-2.6-sunburst": {
-                "default": null,
-                "description_ref": 12
-              },
-              "gemini-nano-banana-3": {
-                "default": null,
-                "description_ref": 12
-              },
-              "gemini-nano-banana-2.1": {
-                "default": null,
-                "description_ref": 12
-              },
-              "minimax-h3-image": {
-                "default": null,
-                "description_ref": 12
-              },
-              "krea-3": {
-                "default": null,
-                "description_ref": 12
-              },
-              "krea-2": {
-                "default": null,
-                "description_ref": 12
-              },
-              "kling-image-4.0": {
-                "default": null,
-                "description_ref": 12
-              },
-              "midjourney-v8.2": {
-                "default": null,
-                "description_ref": 12
-              },
-              "midjourney-niji-v7": {
-                "default": null,
-                "description_ref": 12
+            "relax_mode": {
+              "muse-image-2": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description": "Omitted for this model."
               }
             },
             "image_layout": {
@@ -5655,124 +5383,6 @@
             }
           },
           "model_rules": {
-            "gpt-image-2.6-flare": [
-              {
-                "id": "text-only-formats",
-                "when": {
-                  "output_format": "svg"
-                },
-                "description": "SVG requires text-only input.",
-                "parameters": {
-                  "images": {
-                    "max_count": 0
-                  },
-                  "image": {
-                    "supported": false
-                  }
-                }
-              },
-              {
-                "id": "gif-output",
-                "when": {
-                  "output_format": "gif"
-                },
-                "description": "GIF uses animation fields and omits background.",
-                "parameters": {
-                  "quality": {
-                    "enum": [
-                      "384x384",
-                      "512x512",
-                      "720x720",
-                      "960x960",
-                      "512x288",
-                      "768x432",
-                      "1024x576",
-                      "288x512",
-                      "432x768",
-                      "576x1024"
-                    ],
-                    "default": "384x384"
-                  },
-                  "aspect_ratio": {
-                    "supported": false,
-                    "default": null,
-                    "description": "GIF frame size determines the aspect ratio."
-                  },
-                  "background": {
-                    "supported": false,
-                    "default": null,
-                    "on_invalid": "reject",
-                    "description": "Valid background values are accepted and omitted from GIF requests."
-                  },
-                  "frame_count": {
-                    "supported": true,
-                    "min": 2,
-                    "max": 16,
-                    "default": 9
-                  },
-                  "frame_duration_ms": {
-                    "supported": true,
-                    "min": 20,
-                    "max": 2000,
-                    "default": 200
-                  }
-                }
-              },
-              {
-                "id": "gif-frame-limit-960x960",
-                "when": {
-                  "output_format": "gif",
-                  "quality": "960x960"
-                },
-                "description": "GIF output at 960x960 supports up to 9 frames.",
-                "parameters": {
-                  "frame_count": {
-                    "max": 9,
-                    "on_invalid": "backend"
-                  }
-                }
-              },
-              {
-                "id": "gif-frame-limit-1024x576",
-                "when": {
-                  "output_format": "gif",
-                  "quality": "1024x576"
-                },
-                "description": "GIF output at 1024x576 supports up to 12 frames.",
-                "parameters": {
-                  "frame_count": {
-                    "max": 12,
-                    "on_invalid": "backend"
-                  }
-                }
-              },
-              {
-                "id": "gif-frame-limit-576x1024",
-                "when": {
-                  "output_format": "gif",
-                  "quality": "576x1024"
-                },
-                "description": "GIF output at 576x1024 supports up to 12 frames.",
-                "parameters": {
-                  "frame_count": {
-                    "max": 12,
-                    "on_invalid": "backend"
-                  }
-                }
-              },
-              {
-                "id": "jpeg-background",
-                "when": {
-                  "output_format": "jpeg"
-                },
-                "description": "JPEG does not support transparency.",
-                "parameters": {
-                  "background": {
-                    "enum": ["auto", "opaque"]
-                  }
-                }
-              }
-            ],
             "gpt-image-2.6-sunburst": [
               {
                 "id": "text-only-formats",
@@ -5891,10 +5501,128 @@
                 }
               }
             ],
-            "krea-3": [
+            "gpt-image-2.6-flare": [
               {
-                "id": "krea-3-reference-framing",
-                "description": "Krea 3 accepts auto framing when at least one reference image is provided.",
+                "id": "text-only-formats",
+                "when": {
+                  "output_format": "svg"
+                },
+                "description": "SVG requires text-only input.",
+                "parameters": {
+                  "images": {
+                    "max_count": 0
+                  },
+                  "image": {
+                    "supported": false
+                  }
+                }
+              },
+              {
+                "id": "gif-output",
+                "when": {
+                  "output_format": "gif"
+                },
+                "description": "GIF uses animation fields and omits background.",
+                "parameters": {
+                  "quality": {
+                    "enum": [
+                      "384x384",
+                      "512x512",
+                      "720x720",
+                      "960x960",
+                      "512x288",
+                      "768x432",
+                      "1024x576",
+                      "288x512",
+                      "432x768",
+                      "576x1024"
+                    ],
+                    "default": "384x384"
+                  },
+                  "aspect_ratio": {
+                    "supported": false,
+                    "default": null,
+                    "description": "GIF frame size determines the aspect ratio."
+                  },
+                  "background": {
+                    "supported": false,
+                    "default": null,
+                    "on_invalid": "reject",
+                    "description": "Valid background values are accepted and omitted from GIF requests."
+                  },
+                  "frame_count": {
+                    "supported": true,
+                    "min": 2,
+                    "max": 16,
+                    "default": 9
+                  },
+                  "frame_duration_ms": {
+                    "supported": true,
+                    "min": 20,
+                    "max": 2000,
+                    "default": 200
+                  }
+                }
+              },
+              {
+                "id": "gif-frame-limit-960x960",
+                "when": {
+                  "output_format": "gif",
+                  "quality": "960x960"
+                },
+                "description": "GIF output at 960x960 supports up to 9 frames.",
+                "parameters": {
+                  "frame_count": {
+                    "max": 9,
+                    "on_invalid": "backend"
+                  }
+                }
+              },
+              {
+                "id": "gif-frame-limit-1024x576",
+                "when": {
+                  "output_format": "gif",
+                  "quality": "1024x576"
+                },
+                "description": "GIF output at 1024x576 supports up to 12 frames.",
+                "parameters": {
+                  "frame_count": {
+                    "max": 12,
+                    "on_invalid": "backend"
+                  }
+                }
+              },
+              {
+                "id": "gif-frame-limit-576x1024",
+                "when": {
+                  "output_format": "gif",
+                  "quality": "576x1024"
+                },
+                "description": "GIF output at 576x1024 supports up to 12 frames.",
+                "parameters": {
+                  "frame_count": {
+                    "max": 12,
+                    "on_invalid": "backend"
+                  }
+                }
+              },
+              {
+                "id": "jpeg-background",
+                "when": {
+                  "output_format": "jpeg"
+                },
+                "description": "JPEG does not support transparency.",
+                "parameters": {
+                  "background": {
+                    "enum": ["auto", "opaque"]
+                  }
+                }
+              }
+            ],
+            "muse-image-2": [
+              {
+                "id": "muse-image-2-reference-framing",
+                "description": "With 1–10 references, Muse Image 2 defaults to auto framing.",
                 "when": {
                   "has_reference_image": true
                 },
@@ -5902,17 +5630,20 @@
                   "aspect_ratio": {
                     "enum": [
                       "1:1",
-                      "4:5",
-                      "3:4",
-                      "2:3",
-                      "9:16",
                       "5:4",
                       "4:3",
                       "3:2",
                       "16:9",
+                      "2:1",
                       "21:9",
+                      "4:5",
+                      "3:4",
+                      "2:3",
+                      "9:16",
+                      "1:2",
                       "auto"
-                    ]
+                    ],
+                    "default": "auto"
                   }
                 }
               }
@@ -6006,6 +5737,32 @@
                   }
                 }
               }
+            ],
+            "krea-3": [
+              {
+                "id": "krea-3-reference-framing",
+                "description": "Krea 3 accepts auto framing when at least one reference image is provided.",
+                "when": {
+                  "has_reference_image": true
+                },
+                "parameters": {
+                  "aspect_ratio": {
+                    "enum": [
+                      "1:1",
+                      "4:5",
+                      "3:4",
+                      "2:3",
+                      "9:16",
+                      "5:4",
+                      "4:3",
+                      "3:2",
+                      "16:9",
+                      "21:9",
+                      "auto"
+                    ]
+                  }
+                }
+              }
             ]
           },
           "parameter_refs": [
@@ -6068,20 +5825,13 @@
             "seedance-2.0-standard",
             "seedance-2.0-fast",
             "seedance-2.0-mini",
-            "minimax-h3",
-            "minimax-h3-max",
-            "wan-3.0",
             "happywan",
+            "wan-3.0",
             "kling-4.5-preview",
             "kling-4.5-preview-480draft",
             "kling-4.0",
-            "kling-o3-pro",
-            "kling-o3-standard",
-            "kling-3.0-pro",
-            "kling-3.0-standard",
-            "veo-3.1-lite",
-            "veo-3.1-standard",
-            "veo-3.1-fast"
+            "minimax-h3",
+            "minimax-h3-max"
           ],
           "model_parameters": {
             "duration": {
@@ -6167,26 +5917,18 @@
                 "enum": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
               },
-              "minimax-h3": {
-                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "minimax-h3-max": {
-                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "happywan": {
+                "enum": [
+                  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+                  34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45
+                ],
                 "default": 5
               },
               "wan-3.0": {
                 "enum": [
                   2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
                   19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
-                ],
-                "default": 5
-              },
-              "happywan": {
-                "enum": [
-                  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-                  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
-                  34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45
                 ],
                 "default": 5
               },
@@ -6213,33 +5955,13 @@
                 ],
                 "default": 5
               },
-              "kling-o3-pro": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "minimax-h3": {
+                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
               },
-              "kling-o3-standard": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "minimax-h3-max": {
+                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
-              },
-              "kling-3.0-pro": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "kling-3.0-standard": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "veo-3.1-lite": {
-                "enum": [4, 6, 8],
-                "default": 4
-              },
-              "veo-3.1-standard": {
-                "enum": [4, 6, 8],
-                "default": 4
-              },
-              "veo-3.1-fast": {
-                "enum": [4, 6, 8],
-                "default": 4
               }
             },
             "quality": {
@@ -6312,25 +6034,15 @@
                 "enum": ["480p", "720p"],
                 "default": "720p"
               },
-              "minimax-h3": {
+              "happywan": {
                 "supported": true,
-                "enum": ["768p", "1440p"],
-                "default": "1440p"
-              },
-              "minimax-h3-max": {
-                "supported": true,
-                "enum": ["480p", "768p", "1080p"],
-                "default": "768p"
+                "enum": ["480p", "720p", "1080p"],
+                "default": "480p"
               },
               "wan-3.0": {
                 "supported": true,
                 "enum": ["480p", "720p", "1080p"],
                 "default": "720p"
-              },
-              "happywan": {
-                "supported": true,
-                "enum": ["480p", "720p", "1080p"],
-                "default": "480p"
               },
               "kling-4.5-preview": {
                 "supported": true,
@@ -6349,209 +6061,151 @@
                 "enum": ["720p", "1080p", "2160p"],
                 "default": "1080p"
               },
-              "kling-o3-pro": {
-                "supported": false,
-                "description_ref": 1
-              },
-              "kling-o3-standard": {
-                "supported": false,
-                "description_ref": 2
-              },
-              "kling-3.0-pro": {
-                "supported": false,
-                "description_ref": 1
-              },
-              "kling-3.0-standard": {
-                "supported": false,
-                "description_ref": 2
-              },
-              "veo-3.1-lite": {
+              "minimax-h3": {
                 "supported": true,
-                "enum": ["720p", "1080p"],
-                "default": "720p"
+                "enum": ["768p", "1440p"],
+                "default": "1440p"
               },
-              "veo-3.1-standard": {
+              "minimax-h3-max": {
                 "supported": true,
-                "enum": ["720p", "1080p", "2160p"],
-                "default": "720p"
-              },
-              "veo-3.1-fast": {
-                "supported": true,
-                "enum": ["720p", "1080p", "2160p"],
-                "default": "720p"
+                "enum": ["480p", "768p", "1080p"],
+                "default": "768p"
               }
             },
             "audio": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "v6": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "pixverse-c1": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.0-standard": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.0-fast": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.0-mini": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "wan-3.0": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "happywan": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
+              },
+              "wan-3.0": {
+                "supported": true,
+                "on_invalid": "reject",
+                "description_ref": 2
               },
               "kling-4.5-preview": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "kling-4.5-preview-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
-              "kling-o3-pro": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-o3-standard": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-3.0-pro": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "kling-3.0-standard": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
-              },
-              "veo-3.1-lite": {
+              "minimax-h3": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
-              "veo-3.1-standard": {
-                "supported": true,
-                "default": true,
+              "minimax-h3-max": {
+                "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 6
-              },
-              "veo-3.1-fast": {
-                "supported": true,
-                "default": true,
-                "on_invalid": "adjust",
-                "description_ref": 6
+                "description_ref": 1
               }
             },
             "relax_mode": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               }
             },
             "off_peak": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "v6": {
                 "supported": true
@@ -6562,112 +6216,77 @@
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-standard": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-fast": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-mini": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "wan-3.0": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "happywan": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
+              },
+              "wan-3.0": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 5
               },
               "kling-4.5-preview": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "kling-4.5-preview-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-pro": {
+              "minimax-h3": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-standard": {
+              "minimax-h3-max": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "kling-3.0-pro": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "kling-3.0-standard": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "veo-3.1-lite": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "veo-3.1-standard": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "veo-3.1-fast": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               }
             },
             "prompt": {
@@ -6699,36 +6318,6 @@
                   "count": {
                     "max": 1,
                     "on_invalid": "adjust"
-                  }
-                }
-              }
-            ],
-            "veo-3.1-standard": [
-              {
-                "id": "veo-1080p-duration",
-                "description": "1080p requires an 8-second video.",
-                "when": {
-                  "quality": "1080p"
-                },
-                "parameters": {
-                  "duration": {
-                    "enum": [8],
-                    "default": 8
-                  }
-                }
-              }
-            ],
-            "veo-3.1-fast": [
-              {
-                "id": "veo-1080p-duration",
-                "description": "1080p requires an 8-second video.",
-                "when": {
-                  "quality": "1080p"
-                },
-                "parameters": {
-                  "duration": {
-                    "enum": [8],
-                    "default": 8
                   }
                 }
               }
@@ -6916,8 +6505,8 @@
             "speech-2.8-turbo",
             "eleven-v4",
             "eleven-v4-turbo",
-            "eleven-multilingual-v2",
             "eleven-v3",
+            "eleven-multilingual-v2",
             "eleven-turbo-v2.5"
           ],
           "model_parameters": {
@@ -6961,12 +6550,12 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-multilingual-v2": {
+              "eleven-v3": {
                 "min": 0.7,
                 "max": 1.2,
                 "default": 1
               },
-              "eleven-v3": {
+              "eleven-multilingual-v2": {
                 "min": 0.7,
                 "max": 1.2,
                 "default": 1
@@ -7003,11 +6592,11 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-multilingual-v2": {
+              "eleven-v3": {
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-v3": {
+              "eleven-multilingual-v2": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -7042,11 +6631,11 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-multilingual-v2": {
+              "eleven-v3": {
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-v3": {
+              "eleven-multilingual-v2": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -7097,13 +6686,13 @@
                 "supported": true,
                 "on_invalid": "backend"
               },
-              "eleven-multilingual-v2": {
-                "supported": true,
-                "on_invalid": "backend"
-              },
               "eleven-v3": {
                 "supported": false,
                 "on_invalid": "adjust"
+              },
+              "eleven-multilingual-v2": {
+                "supported": true,
+                "on_invalid": "backend"
               },
               "eleven-turbo-v2.5": {
                 "supported": true,
@@ -7131,13 +6720,13 @@
                 "max": 1,
                 "default": 0.5
               },
-              "eleven-multilingual-v2": {
+              "eleven-v3": {
                 "supported": true,
                 "min": 0,
                 "max": 1,
                 "default": 0.5
               },
-              "eleven-v3": {
+              "eleven-multilingual-v2": {
                 "supported": true,
                 "min": 0,
                 "max": 1,
@@ -7171,13 +6760,13 @@
                 "max": 1,
                 "default": 0.75
               },
-              "eleven-multilingual-v2": {
+              "eleven-v3": {
                 "supported": true,
                 "min": 0,
                 "max": 1,
                 "default": 0.75
               },
-              "eleven-v3": {
+              "eleven-multilingual-v2": {
                 "supported": true,
                 "min": 0,
                 "max": 1,
@@ -7207,15 +6796,15 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
+              "eleven-v3": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-multilingual-v2": {
                 "supported": true,
                 "min": 0,
                 "max": 1,
                 "default": 0
-              },
-              "eleven-v3": {
-                "supported": false,
-                "on_invalid": "reject"
               },
               "eleven-turbo-v2.5": {
                 "supported": false,
@@ -7239,13 +6828,13 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-multilingual-v2": {
-                "supported": true,
-                "default": true
-              },
               "eleven-v3": {
                 "supported": false,
                 "on_invalid": "reject"
+              },
+              "eleven-multilingual-v2": {
+                "supported": true,
+                "default": true
               },
               "eleven-turbo-v2.5": {
                 "supported": false,
@@ -7293,11 +6882,11 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-multilingual-v2": {
+              "eleven-v3": {
                 "supported": false,
                 "on_invalid": "reject"
               },
-              "eleven-v3": {
+              "eleven-multilingual-v2": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -7323,10 +6912,10 @@
             "eleven-v4-turbo": {
               "provider": "elevenlabs"
             },
-            "eleven-multilingual-v2": {
+            "eleven-v3": {
               "provider": "elevenlabs"
             },
-            "eleven-v3": {
+            "eleven-multilingual-v2": {
               "provider": "elevenlabs"
             },
             "eleven-turbo-v2.5": {
@@ -7415,7 +7004,6 @@
             "music-3.0",
             "music-2.6",
             "music-v2",
-            "music-v1",
             "lyria-3-pro-preview"
           ],
           "model_parameters": {
@@ -7427,10 +7015,6 @@
                 "supported": true
               },
               "music-v2": {
-                "supported": false,
-                "on_invalid": "reject"
-              },
-              "music-v1": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -7452,10 +7036,6 @@
                 "supported": true,
                 "on_invalid": "reject"
               },
-              "music-v1": {
-                "supported": true,
-                "on_invalid": "reject"
-              },
               "lyria-3-pro-preview": {
                 "supported": true,
                 "on_invalid": "reject"
@@ -7471,10 +7051,6 @@
                 "on_invalid": "reject"
               },
               "music-v2": {
-                "supported": true,
-                "on_invalid": "reject"
-              },
-              "music-v1": {
                 "supported": true,
                 "on_invalid": "reject"
               },
@@ -7499,11 +7075,6 @@
                 "max_count": 0,
                 "on_invalid": "reject"
               },
-              "music-v1": {
-                "supported": false,
-                "max_count": 0,
-                "on_invalid": "reject"
-              },
               "lyria-3-pro-preview": {
                 "supported": true,
                 "max_count": 10,
@@ -7523,10 +7094,6 @@
             "music-v2": {
               "provider": "elevenlabs",
               "credits": 125
-            },
-            "music-v1": {
-              "provider": "elevenlabs",
-              "credits": 150
             },
             "lyria-3-pro-preview": {
               "provider": "google",
@@ -7634,14 +7201,12 @@
             "seedance-2.0-fast",
             "seedance-2.0-mini",
             "muse-video-2",
+            "happywan",
+            "wan-3.0",
+            "kling-4.0",
             "minimax-h3",
             "minimax-h3-max",
-            "wan-3.0",
-            "happywan",
             "gemini-omni-flash",
-            "kling-4.0",
-            "kling-o3-pro",
-            "kling-o3-standard",
             "grok-imagine"
           ],
           "model_parameters": {
@@ -7735,12 +7300,12 @@
                 ],
                 "default": 5
               },
-              "minimax-h3": {
-                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-                "default": 5
-              },
-              "minimax-h3-max": {
-                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "happywan": {
+                "enum": [
+                  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+                  34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 0
+                ],
                 "default": 5
               },
               "wan-3.0": {
@@ -7750,18 +7315,6 @@
                 ],
                 "default": 5
               },
-              "happywan": {
-                "enum": [
-                  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-                  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
-                  34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 0
-                ],
-                "default": 5
-              },
-              "gemini-omni-flash": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 0],
-                "default": 8
-              },
               "kling-4.0": {
                 "enum": [
                   3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
@@ -7769,13 +7322,17 @@
                 ],
                 "default": 5
               },
-              "kling-o3-pro": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "minimax-h3": {
+                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
               },
-              "kling-o3-standard": {
-                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "minimax-h3-max": {
+                "enum": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
                 "default": 5
+              },
+              "gemini-omni-flash": {
+                "enum": [3, 4, 5, 6, 7, 8, 9, 10, 0],
+                "default": 8
               },
               "grok-imagine": {
                 "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0],
@@ -7858,6 +7415,21 @@
                 "default": "720p",
                 "on_invalid": "reject"
               },
+              "happywan": {
+                "supported": true,
+                "enum": ["480p", "720p", "1080p"],
+                "default": "480p"
+              },
+              "wan-3.0": {
+                "supported": true,
+                "enum": ["480p", "720p", "1080p"],
+                "default": "720p"
+              },
+              "kling-4.0": {
+                "supported": true,
+                "enum": ["720p", "1080p", "2160p"],
+                "default": "1080p"
+              },
               "minimax-h3": {
                 "supported": true,
                 "enum": ["768p", "1440p"],
@@ -7868,33 +7440,10 @@
                 "enum": ["480p", "768p", "1080p"],
                 "default": "768p"
               },
-              "wan-3.0": {
-                "supported": true,
-                "enum": ["480p", "720p", "1080p"],
-                "default": "720p"
-              },
-              "happywan": {
-                "supported": true,
-                "enum": ["480p", "720p", "1080p"],
-                "default": "480p"
-              },
               "gemini-omni-flash": {
                 "supported": true,
                 "enum": ["720p"],
                 "default": "720p"
-              },
-              "kling-4.0": {
-                "supported": true,
-                "enum": ["720p", "1080p", "2160p"],
-                "default": "1080p"
-              },
-              "kling-o3-pro": {
-                "supported": false,
-                "description_ref": 1
-              },
-              "kling-o3-standard": {
-                "supported": false,
-                "description_ref": 2
               },
               "grok-imagine": {
                 "supported": true,
@@ -8009,6 +7558,21 @@
                 "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "auto"],
                 "default": "16:9"
               },
+              "happywan": {
+                "supported": true,
+                "enum": ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+                "default": "auto"
+              },
+              "wan-3.0": {
+                "supported": true,
+                "enum": ["auto", "16:9", "4:3", "1:1", "3:4", "9:16"],
+                "default": "auto"
+              },
+              "kling-4.0": {
+                "enum": ["auto", "16:9", "9:16", "3:4", "4:3", "1:1", "21:9"],
+                "default": "16:9",
+                "on_invalid": "adjust"
+              },
               "minimax-h3": {
                 "supported": true,
                 "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "auto"],
@@ -8019,34 +7583,9 @@
                 "default": "auto",
                 "on_invalid": "adjust"
               },
-              "wan-3.0": {
-                "supported": true,
-                "enum": ["auto", "16:9", "4:3", "1:1", "3:4", "9:16"],
-                "default": "auto"
-              },
-              "happywan": {
-                "supported": true,
-                "enum": ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
-                "default": "auto"
-              },
               "gemini-omni-flash": {
                 "supported": true,
                 "enum": ["16:9", "9:16"],
-                "default": "16:9"
-              },
-              "kling-4.0": {
-                "enum": ["auto", "16:9", "9:16", "3:4", "4:3", "1:1", "21:9"],
-                "default": "16:9",
-                "on_invalid": "adjust"
-              },
-              "kling-o3-pro": {
-                "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
-                "default": "16:9"
-              },
-              "kling-o3-standard": {
-                "supported": true,
-                "enum": ["16:9", "9:16", "1:1"],
                 "default": "16:9"
               },
               "grok-imagine": {
@@ -8059,151 +7598,141 @@
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "v6": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "pixverse-c1": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
               "seedance-2.0-standard": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.0-fast": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "seedance-2.0-mini": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
               "muse-video-2": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
-              },
-              "wan-3.0": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 1
               },
               "happywan": {
                 "supported": true,
                 "on_invalid": "reject",
-                "description_ref": 5
+                "description_ref": 2
               },
-              "gemini-omni-flash": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 4
+              "wan-3.0": {
+                "supported": true,
+                "on_invalid": "reject",
+                "description_ref": 2
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               },
-              "kling-o3-pro": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
+              "minimax-h3": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 1
               },
-              "kling-o3-standard": {
-                "supported": true,
-                "on_invalid": "reject",
-                "description_ref": 5
+              "minimax-h3-max": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 1
+              },
+              "gemini-omni-flash": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 1
               },
               "grok-imagine": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 4
+                "description_ref": 1
               }
             },
             "relax_mode": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "reject",
-                "description_ref": 8
+                "description_ref": 4
               }
             },
             "off_peak": {
               "pixverse-v7": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "pixverse-v7-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "pixverse-v7-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "v6": {
                 "supported": true
@@ -8214,92 +7743,82 @@
               "seedance-2.6": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.6-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5-flash": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.5-480draft": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-standard": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-fast": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "seedance-2.0-mini": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "muse-video-2": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "minimax-h3": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "minimax-h3-max": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
-              },
-              "wan-3.0": {
-                "supported": false,
-                "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "happywan": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "gemini-omni-flash": {
+              "wan-3.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
               "kling-4.0": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-pro": {
+              "minimax-h3": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               },
-              "kling-o3-standard": {
+              "minimax-h3-max": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
+              },
+              "gemini-omni-flash": {
+                "supported": false,
+                "on_invalid": "adjust",
+                "description_ref": 5
               },
               "grok-imagine": {
                 "supported": false,
                 "on_invalid": "adjust",
-                "description_ref": 9
+                "description_ref": 5
               }
             },
             "images": {
@@ -8345,29 +7864,23 @@
               "muse-video-2": {
                 "max_count": 20
               },
+              "happywan": {
+                "max_count": 50
+              },
+              "wan-3.0": {
+                "max_count": 10
+              },
+              "kling-4.0": {
+                "max_count": 10
+              },
               "minimax-h3": {
                 "max_count": 9
               },
               "minimax-h3-max": {
                 "max_count": 9
               },
-              "wan-3.0": {
-                "max_count": 10
-              },
-              "happywan": {
-                "max_count": 50
-              },
               "gemini-omni-flash": {
                 "max_count": 5
-              },
-              "kling-4.0": {
-                "max_count": 10
-              },
-              "kling-o3-pro": {
-                "max_count": 7
-              },
-              "kling-o3-standard": {
-                "max_count": 7
               },
               "grok-imagine": {
                 "max_count": 7
@@ -8430,6 +7943,18 @@
                 "supported": true,
                 "max_count": 5
               },
+              "happywan": {
+                "supported": true,
+                "max_count": 10
+              },
+              "wan-3.0": {
+                "supported": true,
+                "max_count": 5
+              },
+              "kling-4.0": {
+                "supported": true,
+                "max_count": 5
+              },
               "minimax-h3": {
                 "supported": true,
                 "max_count": 3
@@ -8438,27 +7963,7 @@
                 "supported": true,
                 "max_count": 3
               },
-              "wan-3.0": {
-                "supported": true,
-                "max_count": 5
-              },
-              "happywan": {
-                "supported": true,
-                "max_count": 10
-              },
               "gemini-omni-flash": {
-                "supported": true,
-                "max_count": 1
-              },
-              "kling-4.0": {
-                "supported": true,
-                "max_count": 5
-              },
-              "kling-o3-pro": {
-                "supported": true,
-                "max_count": 1
-              },
-              "kling-o3-standard": {
                 "supported": true,
                 "max_count": 1
               },
@@ -8524,6 +8029,18 @@
                 "supported": true,
                 "max_count": 5
               },
+              "happywan": {
+                "supported": true,
+                "max_count": 10
+              },
+              "wan-3.0": {
+                "supported": true,
+                "max_count": 5
+              },
+              "kling-4.0": {
+                "supported": false,
+                "max_count": 0
+              },
               "minimax-h3": {
                 "supported": true,
                 "max_count": 3
@@ -8532,27 +8049,7 @@
                 "supported": true,
                 "max_count": 3
               },
-              "wan-3.0": {
-                "supported": true,
-                "max_count": 5
-              },
-              "happywan": {
-                "supported": true,
-                "max_count": 10
-              },
               "gemini-omni-flash": {
-                "supported": false,
-                "max_count": 0
-              },
-              "kling-4.0": {
-                "supported": false,
-                "max_count": 0
-              },
-              "kling-o3-pro": {
-                "supported": false,
-                "max_count": 0
-              },
-              "kling-o3-standard": {
                 "supported": false,
                 "max_count": 0
               },
@@ -8760,6 +8257,37 @@
               "max_video_duration_seconds": 30,
               "max_total_video_duration_seconds": 30
             },
+            "happywan": {
+              "audio_only_supported": true,
+              "max_image_width": 4096,
+              "max_image_height": 4096,
+              "max_image_size_mb": 20,
+              "min_video_duration_seconds": 2,
+              "max_video_duration_seconds": 45,
+              "max_reference_items": 70,
+              "max_total_video_duration_seconds": 45
+            },
+            "wan-3.0": {
+              "audio_only_supported": true,
+              "max_image_width": 4096,
+              "max_image_height": 4096,
+              "max_image_size_mb": 20,
+              "min_audio_duration_seconds": 1,
+              "max_audio_duration_seconds": 15,
+              "max_total_audio_duration_seconds": 15,
+              "min_video_duration_seconds": 1,
+              "max_video_duration_seconds": 15,
+              "max_reference_items": 20,
+              "max_total_video_duration_seconds": 15
+            },
+            "kling-4.0": {
+              "max_image_width": 4096,
+              "max_image_height": 4096,
+              "max_image_size_mb": 20,
+              "min_video_duration_seconds": 3,
+              "max_video_duration_seconds": 30,
+              "max_total_video_duration_seconds": 30
+            },
             "minimax-h3": {
               "max_image_width": 4096,
               "max_image_height": 4096,
@@ -8785,29 +8313,6 @@
               "max_reference_items": 12,
               "max_total_video_duration_seconds": 15
             },
-            "wan-3.0": {
-              "audio_only_supported": true,
-              "max_image_width": 4096,
-              "max_image_height": 4096,
-              "max_image_size_mb": 20,
-              "min_audio_duration_seconds": 1,
-              "max_audio_duration_seconds": 15,
-              "max_total_audio_duration_seconds": 15,
-              "min_video_duration_seconds": 1,
-              "max_video_duration_seconds": 15,
-              "max_reference_items": 20,
-              "max_total_video_duration_seconds": 15
-            },
-            "happywan": {
-              "audio_only_supported": true,
-              "max_image_width": 4096,
-              "max_image_height": 4096,
-              "max_image_size_mb": 20,
-              "min_video_duration_seconds": 2,
-              "max_video_duration_seconds": 45,
-              "max_reference_items": 70,
-              "max_total_video_duration_seconds": 45
-            },
             "gemini-omni-flash": {
               "max_image_width": 4096,
               "max_image_height": 4096,
@@ -8815,30 +8320,6 @@
               "min_video_duration_seconds": 1,
               "max_video_duration_seconds": 10,
               "max_total_video_duration_seconds": 10
-            },
-            "kling-4.0": {
-              "max_image_width": 4096,
-              "max_image_height": 4096,
-              "max_image_size_mb": 20,
-              "min_video_duration_seconds": 3,
-              "max_video_duration_seconds": 30,
-              "max_total_video_duration_seconds": 30
-            },
-            "kling-o3-pro": {
-              "max_image_width": 4096,
-              "max_image_height": 4096,
-              "max_image_size_mb": 20,
-              "min_video_duration_seconds": 1,
-              "max_video_duration_seconds": 15,
-              "max_total_video_duration_seconds": 15
-            },
-            "kling-o3-standard": {
-              "max_image_width": 4096,
-              "max_image_height": 4096,
-              "max_image_size_mb": 20,
-              "min_video_duration_seconds": 1,
-              "max_video_duration_seconds": 15,
-              "max_total_video_duration_seconds": 15
             },
             "grok-imagine": {
               "max_image_width": 4096,
@@ -9954,13 +9435,13 @@
         "draft-final": {
           "capability_id": "create.draft-final",
           "command": "pixverse create draft-final",
-          "description": "Create a paid Final from a Draft. PixVerse V7 supports 720p or 1080p and ignores Relax mode. Seedance 2.5 supports 1080p or 2160p. Kling 4.5 supports 1080p only. Never automatically retry.",
+          "description": "Create a paid Final from a Draft. PixVerse V7 supports 720p, 1080p or 1440p and ignores Relax mode. Seedance 2.5 supports 1080p or 2160p. Kling 4.5 supports 1080p only. Never automatically retry.",
           "parameters": {
             "quality": {
               "flag": "--quality",
               "type": "string",
               "required": false,
-              "enum": ["720p", "1080p", "2160p"],
+              "enum": ["720p", "1080p", "1440p", "2160p"],
               "default": "1080p",
               "on_invalid": "reject"
             },
