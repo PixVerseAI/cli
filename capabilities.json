@@ -5,7 +5,7 @@
   "cli": {
     "name": "pixverse",
     "package": "pixverse",
-    "version": "1.5.6",
+    "version": "1.5.7",
     "binary": "pixverse",
     "node": ">=22.12.0",
     "description": "PixVerse CLI - generate videos and images from the command line"
@@ -360,13 +360,15 @@
     },
     {
       "cmd": "pixverse create edit",
-      "desc": "Edit a source video using a prompt and optional reference media",
+      "desc": "Edit or extend a source video using a prompt and optional reference media",
       "run": true,
       "auth": true,
       "effect": "creates_remote_media_asset",
       "options": {
         "--video <input>": "Source video: file path, HTTPS URL, video ID, or media path",
         "--prompt <text>": "Describe the edit to make",
+        "--extend": "Continue the source video without additional video references",
+        "--duration <seconds>": "Total output length with --extend (default: 60s for V7, 15s for Seedance 2.0, 30s otherwise)",
         "--images <inputs...>": "Reference images",
         "--videos <inputs...>": "Additional reference videos (Seedance only)",
         "--audios <inputs...>": "Reference audio clips",
@@ -3092,6 +3094,7 @@
         "seed-audio-1-5": "Seed Audio 1.5",
         "speech-2.8-hd": "MiniMax Speech 2.8 HD",
         "speech-2.8-turbo": "MiniMax Speech 2.8 Turbo",
+        "seed-tts-3-0": "Seed TTS 3.0",
         "eleven-v4": "Eleven v4",
         "eleven-v4-turbo": "Eleven v4 Turbo",
         "eleven-v3": "Eleven v3",
@@ -6503,6 +6506,7 @@
             "seed-audio-1-5",
             "speech-2.8-hd",
             "speech-2.8-turbo",
+            "seed-tts-3-0",
             "eleven-v4",
             "eleven-v4-turbo",
             "eleven-v3",
@@ -6514,6 +6518,11 @@
               "seed-audio-1-5": {
                 "max_length": 10000,
                 "unit": "unicode_code_points"
+              },
+              "seed-tts-3-0": {
+                "max_length": 10000,
+                "unit": "unicode_code_points",
+                "on_invalid": "reject"
               },
               "eleven-v4": {
                 "max_length": 10000,
@@ -6538,6 +6547,11 @@
                 "default": 1
               },
               "speech-2.8-turbo": {
+                "min": 0.5,
+                "max": 2,
+                "default": 1
+              },
+              "seed-tts-3-0": {
                 "min": 0.5,
                 "max": 2,
                 "default": 1
@@ -6584,6 +6598,12 @@
                 "max": 10,
                 "default": 1
               },
+              "seed-tts-3-0": {
+                "supported": true,
+                "min": 0.5,
+                "max": 2,
+                "default": 1
+              },
               "eleven-v4": {
                 "supported": false,
                 "on_invalid": "reject"
@@ -6618,6 +6638,12 @@
                 "default": 0
               },
               "speech-2.8-turbo": {
+                "supported": true,
+                "min": -12,
+                "max": 12,
+                "default": 0
+              },
+              "seed-tts-3-0": {
                 "supported": true,
                 "min": -12,
                 "max": 12,
@@ -6678,6 +6704,10 @@
                 "supported": true,
                 "on_invalid": "backend"
               },
+              "seed-tts-3-0": {
+                "supported": true,
+                "on_invalid": "backend"
+              },
               "eleven-v4": {
                 "supported": true,
                 "on_invalid": "backend"
@@ -6705,6 +6735,10 @@
                 "on_invalid": "reject"
               },
               "speech-2.8-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "seed-tts-3-0": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -6748,6 +6782,10 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
+              "seed-tts-3-0": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-v4": {
                 "supported": true,
                 "min": 0,
@@ -6788,6 +6826,10 @@
                 "supported": false,
                 "on_invalid": "reject"
               },
+              "seed-tts-3-0": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-v4": {
                 "supported": false,
                 "on_invalid": "reject"
@@ -6817,6 +6859,10 @@
                 "on_invalid": "reject"
               },
               "speech-2.8-turbo": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
+              "seed-tts-3-0": {
                 "supported": false,
                 "on_invalid": "reject"
               },
@@ -6874,6 +6920,10 @@
                 ],
                 "default": "auto"
               },
+              "seed-tts-3-0": {
+                "supported": false,
+                "on_invalid": "reject"
+              },
               "eleven-v4": {
                 "supported": false,
                 "on_invalid": "reject"
@@ -6905,6 +6955,9 @@
             },
             "speech-2.8-turbo": {
               "provider": "minimax"
+            },
+            "seed-tts-3-0": {
+              "provider": "volcengine"
             },
             "eleven-v4": {
               "provider": "elevenlabs"
@@ -9048,7 +9101,7 @@
         "edit": {
           "capability_id": "create.edit",
           "command": "pixverse create edit",
-          "description": "Edit a source video using a prompt and optional reference media.",
+          "description": "Edit or extend a source video using a prompt and optional reference media.",
           "default_model": "pixverse-v7",
           "parameters": {
             "video": {
@@ -9066,6 +9119,21 @@
               "accepts": ["literal", "local_file", "stdin"],
               "on_invalid": "reject",
               "description": "Describe the edit to make."
+            },
+            "extend": {
+              "flag": "--extend",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "description": "Continue one source video. Excludes --videos and --no-audio."
+            },
+            "duration": {
+              "flag": "--duration",
+              "type": "integer",
+              "required": false,
+              "unit": "seconds",
+              "on_invalid": "reject",
+              "description": "With --extend only. Total output length, at least one second above the source duration rounded up. Defaults to the model maximum."
             },
             "videos": {
               "flag": "--videos",
@@ -9153,6 +9221,43 @@
               "muse-video-2": {
                 "default": "720p",
                 "enum": ["720p"]
+              }
+            },
+            "duration": {
+              "pixverse-v7": {
+                "min": 4,
+                "max": 60,
+                "default": 60
+              },
+              "seedance-2.5": {
+                "min": 5,
+                "max": 30,
+                "default": 30
+              },
+              "seedance-2.5-flash": {
+                "min": 5,
+                "max": 30,
+                "default": 30
+              },
+              "seedance-2.0-standard": {
+                "min": 5,
+                "max": 15,
+                "default": 15
+              },
+              "seedance-2.0-fast": {
+                "min": 5,
+                "max": 15,
+                "default": 15
+              },
+              "seedance-2.0-mini": {
+                "min": 5,
+                "max": 15,
+                "default": 15
+              },
+              "muse-video-2": {
+                "min": 5,
+                "max": 30,
+                "default": 30
               }
             },
             "images": {
@@ -9284,36 +9389,43 @@
           "model_metadata": {
             "pixverse-v7": {
               "min_source_duration_seconds": 3,
+              "max_extend_source_duration_seconds": 30,
               "min_video_duration_seconds": 3,
               "max_total_video_duration_seconds": 30
             },
             "seedance-2.5": {
               "min_source_duration_seconds": 4,
+              "max_extend_source_duration_seconds": 29,
               "min_video_duration_seconds": 4,
               "max_total_video_duration_seconds": 30
             },
             "seedance-2.5-flash": {
               "min_source_duration_seconds": 4,
+              "max_extend_source_duration_seconds": 29,
               "min_video_duration_seconds": 4,
               "max_total_video_duration_seconds": 30
             },
             "seedance-2.0-standard": {
               "min_source_duration_seconds": 4,
+              "max_extend_source_duration_seconds": 14,
               "min_video_duration_seconds": 2,
               "max_total_video_duration_seconds": 15
             },
             "seedance-2.0-fast": {
               "min_source_duration_seconds": 4,
+              "max_extend_source_duration_seconds": 14,
               "min_video_duration_seconds": 2,
               "max_total_video_duration_seconds": 15
             },
             "seedance-2.0-mini": {
               "min_source_duration_seconds": 4,
+              "max_extend_source_duration_seconds": 14,
               "min_video_duration_seconds": 2,
               "max_total_video_duration_seconds": 15
             },
             "muse-video-2": {
               "min_source_duration_seconds": 4,
+              "max_extend_source_duration_seconds": 29,
               "min_video_duration_seconds": 4,
               "max_total_video_duration_seconds": 30
             }

@@ -87,7 +87,9 @@ PixVerse V7 (`pixverse-v7`) is the default for `create video`, `create transitio
 >
 > With exactly one reference video, duration and aspect ratio default to `auto`, even when you include images or audio. With a single image and no other media, only the aspect ratio defaults to `auto`.
 
-> For `create edit`, the source video determines duration and framing. V7 accepts a 3–30 second source and defaults to 480p. Seedance defaults to 720p and requires a source of at least 4 seconds. Only Seedance accepts additional videos via `--videos`. The source is `@video1`, and additional videos start at `@video2`. The source and additional videos together can run up to 30 seconds for Seedance 2.5 or 15 seconds for Seedance 2.0.
+> For `create edit` without `--extend`, the source video determines duration and framing. V7 accepts a 3–30 second source and defaults to 480p. Seedance defaults to 720p and requires a source of at least 4 seconds. Only Seedance accepts additional videos via `--videos`. The source is `@video1`, and additional videos start at `@video2`. The source and additional videos together can run up to 30 seconds for Seedance 2.5 or 15 seconds for Seedance 2.0.
+
+> With `create edit --extend`, use one source video and optional image or audio references. Set `--duration` to the final length in whole seconds, at least one second above the source length rounded up. The default is the maximum for the model. V7 extends 3–30s sources to 60s, Seedance 2.5 and Muse Video 2 extend 4–29s sources to 30s, and Seedance 2.0 extends 4–14s sources to 15s. Seedance 2.0 and Muse Video 2 always generate audio in this mode.
 
 > Seedance 2.5 models use fixed ratios for text-to-video and match the source image for image-to-video and transitions. Reference mode uses fixed ratios without a video. With a video, duration defaults to `auto` and locks framing to `auto`. A fixed duration of 4–30 seconds allows fixed ratios on all three models and automatic framing on Standard and Draft. Audio needs an image or video, including on Flash. Use `--task-type` to select `auto` (default), `reference`, `edit`, or `extend`.
 
@@ -154,6 +156,7 @@ Image `--quality` accepts the case-insensitive aliases `1K` → `1080p`, `1.5K` 
 | Seed Audio 1.5 _(default)_ | `seed-audio-1-5` | volcengine | `-50`–`100` |
 | MiniMax Speech 2.8 HD | `speech-2.8-hd` | MiniMax | `0.5`–`2` |
 | MiniMax Speech 2.8 Turbo | `speech-2.8-turbo` | MiniMax | `0.5`–`2` |
+| Seed TTS 3.0 | `seed-tts-3-0` | volcengine | `0.5`–`2` |
 | Eleven v4 | `eleven-v4` | ElevenLabs | — |
 | Eleven v4 Turbo | `eleven-v4-turbo` | ElevenLabs | — |
 | Eleven v3 | `eleven-v3` | ElevenLabs | `0.7`–`1.2` |
@@ -291,6 +294,9 @@ pixverse create edit --model pixverse-v7 --video ./clip.mp4 --prompt "Turn the a
 # Use a still image as the color reference
 pixverse create edit --model pixverse-v7 --video ./clip.mp4 --images ./style.png --prompt "Match the colors of @video1 to @image1"
 
+# Continue an 8-second clip to a total of 15 seconds
+pixverse create edit --extend --video ./clip.mp4 --duration 15 --prompt "The sun sets behind the hills"
+
 # Use two character references
 pixverse create reference --model pixverse-v7 --images ./char1.png ./char2.png --prompt "@image1 and @image2 walk through a park together"
 
@@ -357,6 +363,7 @@ Voice speed is model-specific:
 | `seed-audio-1-5` | `0` | `-50`–`100` | `--speed` |
 | `speech-2.8-hd` | `1` | `0.5`–`2` | `--speed` |
 | `speech-2.8-turbo` | `1` | `0.5`–`2` | `--speed` |
+| `seed-tts-3-0` | `1` | `0.5`–`2` | `--speed` |
 | `eleven-v4` | — | Not supported | — |
 | `eleven-v4-turbo` | — | Not supported | — |
 | `eleven-v3` | `1` | `0.7`–`1.2` | `--speed` |
@@ -943,7 +950,7 @@ such as `pixverse create video` to see its options.
 | `create seedance-final`      | Create a 1080p or 4K Final from an eligible Seedance Draft                          |
 | `create upscale`             | Upscale video resolution                                                            |
 | `create reference`           | Create or edit a video with reference media                                         |
-| `create edit`                | Edit a source video with a prompt and optional reference media                      |
+| `create edit`                | Edit or extend a source video with a prompt and optional reference media            |
 | `create template`            | Create from a template/effect                                                       |
 | `capabilities`               | Show the installed static CLI capability bundle                                     |
 | `capabilities create`        | Show structured Create modes, models, parameters, defaults, and limits              |

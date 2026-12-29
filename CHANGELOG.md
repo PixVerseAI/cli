@@ -2,6 +2,19 @@
 
 All notable changes to PixVerse CLI will be documented in this file.
 
+## [1.5.7](https://github.com/PixVerseAI/cli/releases/tag/v1.5.7) — 2026-12-29
+
+### Features
+
+- Extend videos with `create edit --extend`.
+- Add Seed TTS 3.0 support to `create voice`.
+- Distinguish model provider rejections from PixVerse moderation rejections.
+
+### Fixes
+
+- Fix mismatches between the `trace_id` reported for generation requests and the ID in server logs.
+- Fix model fallback for templates and the default model indicator in audio model lists.
+
 ## [1.5.6](https://github.com/PixVerseAI/cli/releases/tag/v1.5.6) — 2026-12-25
 
 ### Removed Models
